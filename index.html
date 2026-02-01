@@ -1,0 +1,2328 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studiolpg</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    * { scroll-behavior: smooth; }
+    
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes glow { 0%, 100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.3); } 50% { box-shadow: 0 0 40px rgba(245, 158, 11, 0.6); } }
+    @keyframes bounce-slow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    
+    .animate-fadeInUp { animation: fadeInUp 0.8s ease forwards; }
+    .animate-fadeIn { animation: fadeIn 0.6s ease forwards; }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .animate-slideUp { animation: slideUp 0.4s ease forwards; }
+    .animate-glow { animation: glow 2s ease-in-out infinite; }
+    .animate-bounce-slow { animation: bounce-slow 2s ease-in-out infinite; }
+    
+    .stagger-1 { animation-delay: 0.1s; opacity: 0; }
+    .stagger-2 { animation-delay: 0.2s; opacity: 0; }
+    .stagger-3 { animation-delay: 0.3s; opacity: 0; }
+    
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: #f59e0b; transition: width 0.3s ease; }
+    .nav-link:hover::after { width: 100%; }
+    
+    .card-hover { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .card-hover:hover { transform: translateY(-8px); }
+    
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    .gold-gradient { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%); }
+    .silver-gradient { background: linear-gradient(135deg, #e5e7eb 0%, #9ca3af 50%, #6b7280 100%); }
+    .bronze-gradient { background: linear-gradient(135deg, #fdba74 0%, #ea580c 50%, #c2410c 100%); }
+    
+    .rank-card { transition: all 0.3s ease; }
+    .rank-card:hover { transform: translateX(8px); background: rgba(255,255,255,0.05); }
+    
+    .tab-btn { position: relative; transition: all 0.3s ease; }
+    .tab-btn.active { color: #f59e0b; }
+    .tab-btn.active::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 3px; background: #f59e0b; border-radius: 2px; }
+    
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 9999px; font-size: 10px; font-weight: 600; }
+    
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    
+    .testi-card { transition: all 0.3s ease; }
+    .testi-card:hover { transform: translateY(-4px); }
+    .testi-card .testi-message { max-height: 4.5em; overflow: hidden; transition: max-height 0.4s ease; }
+    .testi-card:hover .testi-message { max-height: 500px; }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full bg-neutral-900 text-white overflow-auto hide-scrollbar">
+  <div id="app" class="w-full h-full overflow-auto hide-scrollbar"><!-- Navigation -->
+   <nav class="fixed top-0 left-0 right-0 z-50 bg-neutral-900/95 backdrop-blur-md border-b border-neutral-800/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+     <div class="flex items-center justify-between"><a href="#home" id="nav-logo" class="text-xl sm:text-2xl font-bold text-white" onclick="showPage('home')"> <span class="text-amber-500">Studio</span>lpg </a>
+      <div class="hidden md:flex items-center space-x-6 lg:space-x-8"><a href="#home" onclick="showPage('home')" class="nav-link text-white/80 hover:text-white transition-colors text-sm">Beranda</a> <a href="#about" onclick="scrollToSection('about')" class="nav-link text-white/80 hover:text-white transition-colors text-sm">Tentang</a> <a href="#services" onclick="scrollToSection('services')" class="nav-link text-white/80 hover:text-white transition-colors text-sm">Kategori</a> <a href="#testimoni" onclick="scrollToSection('testimoni')" class="nav-link text-white/80 hover:text-white transition-colors text-sm">Testimoni</a> <a href="#" onclick="showPage('kontributor'); return false;" class="nav-link text-white/80 hover:text-white transition-colors text-sm">Kontributor</a> <a href="https://s.id/donate-lpg" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-neutral-900 font-semibold px-5 py-2.5 rounded-full text-sm transition-colors">Donate</a>
+      </div><button class="md:hidden text-white p-2" onclick="toggleMobileMenu()">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div>
+     <div id="mobile-menu" class="md:hidden hidden mt-4 pb-4 border-t border-neutral-800 pt-4">
+      <div class="flex flex-col space-y-3"><a href="#home" onclick="showPage('home'); closeMobileMenu();" class="text-white/80 hover:text-white py-2">Beranda</a> <a href="#about" onclick="scrollToSection('about'); closeMobileMenu();" class="text-white/80 hover:text-white py-2">Tentang</a> <a href="#services" onclick="scrollToSection('services'); closeMobileMenu();" class="text-white/80 hover:text-white py-2">Kategori</a> <a href="#testimoni" onclick="scrollToSection('testimoni'); closeMobileMenu();" class="text-white/80 hover:text-white py-2">Testimoni</a> <a href="#" onclick="showPage('kontributor'); closeMobileMenu(); return false;" class="text-white/80 hover:text-white py-2">Kontributor</a> <a href="https://s.id/donate-lpg" target="_blank" rel="noopener noreferrer" class="bg-amber-500 text-neutral-900 font-semibold px-6 py-3 rounded-full text-center mt-2" onclick="closeMobileMenu();">Donate</a>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Main Content -->
+   <main id="main-content"><!-- HOME PAGE -->
+    <div id="page-home"><!-- Hero Section -->
+     <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+      <div class="absolute inset-0 bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900">
+       <div class="absolute inset-0 opacity-30">
+        <svg class="w-full h-full" viewbox="0 0 100 100" preserveaspectratio="none"><defs>
+          <pattern id="grid" width="8" height="8" patternunits="userSpaceOnUse">
+           <path d="M 8 0 L 0 0 0 8" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5" />
+          </pattern>
+         </defs> <rect width="100%" height="100%" fill="url(#grid)" />
+        </svg>
+       </div>
+      </div>
+      <div class="absolute top-20 right-10 sm:right-20 w-48 sm:w-72 h-48 sm:h-72 bg-amber-500/20 rounded-full blur-3xl animate-float"></div>
+      <div class="absolute bottom-20 left-10 sm:left-20 w-64 sm:w-96 h-64 sm:h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 text-center py-12">
+       <div class="animate-fadeIn"><span class="inline-block px-4 py-2 bg-amber-500/20 text-amber-400 rounded-full text-xs sm:text-sm font-medium mb-6"> ✨ Studio Media &amp; Bahan Ajar Gratis </span>
+       </div>
+       <h1 id="hero-title" class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 animate-fadeInUp leading-tight"><span class="text-white">Akses</span> <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500"> media pembelajaran</span><span style="color: #FFFFFF"> untuk mendukung proses belajar mengajar</span></h1>
+       <p id="hero-subtitle" class="text-base sm:text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-8 animate-fadeInUp stagger-2 px-4">Kami menghadirkan pembelajaran yang kreatif dan menyenangkan bagi Anda dalam satu Platform</p>
+       <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fadeInUp stagger-3 px-4"><a href="#services" onclick="scrollToSection('services')" class="bg-amber-500 hover:bg-amber-600 text-neutral-900 font-bold px-8 py-4 rounded-full text-base sm:text-lg transition-all"> Lihat Layanan </a> <a href="#" onclick="showPage('kontributor'); return false;" class="border-2 border-white/30 hover:border-white/60 text-white px-8 py-4 rounded-full text-base sm:text-lg transition-all hover:bg-white/10"> Leaderboard </a> <a href="https://s.id/kontribusi-noviyalpg-studio" target="_blank" rel="noopener noreferrer" class="border-2 border-emerald-500/50 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 px-8 py-4 rounded-full text-base sm:text-lg transition-all hover:bg-emerald-500/10"> Tambah Karyamu </a>
+       </div>
+       <div class="grid grid-cols-3 gap-4 sm:gap-8 mt-16 sm:mt-20 max-w-xl mx-auto animate-fadeInUp stagger-3">
+        <div class="text-center">
+         <div id="stat-total" class="text-3xl sm:text-4xl md:text-5xl font-bold text-amber-400">
+          0
+         </div>
+         <div class="text-white/60 text-xs sm:text-sm mt-1">
+          Total Konten
+         </div>
+        </div>
+        <div class="text-center">
+         <div id="stat-kontributor" class="text-3xl sm:text-4xl md:text-5xl font-bold text-amber-400">
+          0
+         </div>
+         <div class="text-white/60 text-xs sm:text-sm mt-1">
+          Kontributor
+         </div>
+        </div>
+        <div class="text-center">
+         <div id="stat-total-point" class="text-3xl sm:text-4xl md:text-5xl font-bold text-amber-400">
+          0
+         </div>
+         <div class="text-white/60 text-xs sm:text-sm mt-1">
+          Total Poin
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- About Section -->
+     <section id="about" class="py-16 sm:py-24 bg-neutral-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+       <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div class="relative order-2 lg:order-1">
+         <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl">
+          <svg class="w-full h-64 sm:h-80 lg:h-96" viewbox="0 0 400 300" fill="none"><rect width="400" height="300" fill="#1a1a1a" /> <rect x="20" y="20" width="160" height="120" rx="8" fill="#f59e0b" /> <rect x="200" y="20" width="180" height="80" rx="8" fill="#3b3b3b" /> <rect x="200" y="120" width="80" height="80" rx="8" fill="#6366f1" /> <rect x="300" y="120" width="80" height="80" rx="8" fill="#ec4899" /> <rect x="20" y="160" width="260" height="120" rx="8" fill="#3b3b3b" /> <circle cx="100" cy="80" r="30" fill="#1a1a1a" />
+          </svg>
+         </div>
+         <div class="absolute -bottom-4 -right-4 sm:-bottom-6 sm:-right-6 w-32 sm:w-48 h-32 sm:h-48 bg-amber-500/30 rounded-full blur-2xl"></div>
+        </div>
+        <div class="order-1 lg:order-2"><span class="inline-block px-4 py-2 bg-amber-500/20 text-amber-400 rounded-full text-xs sm:text-sm font-medium mb-4"> Tentang Kami </span>
+         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">Studio Media Ajar yang Bermanfaat</h2>
+         <p class="text-white/70 text-base sm:text-lg leading-relaxed mb-8">Studiolpg adalah platform media &amp; bahan ajar yang berdedikasi untuk menciptakan pembelajaran berbasis digital yang menyenangkan dan bermakna.</p>
+         <div class="grid grid-cols-2 gap-4 sm:gap-6">
+          <div class="flex items-start space-x-3">
+           <div class="w-10 h-10 sm:w-12 sm:h-12 bg-amber-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-amber-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+           </div>
+           <div>
+            <h4 class="font-semibold text-white text-sm sm:text-base">Konten Unggulan</h4>
+            <p class="text-white/60 text-xs sm:text-sm">Kualitas terbaik</p>
+           </div>
+          </div>
+          <div class="flex items-start space-x-3">
+           <div class="w-10 h-10 sm:w-12 sm:h-12 bg-amber-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-amber-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+           </div>
+           <div>
+            <h4 class="font-semibold text-white text-sm sm:text-base">Mudah Diakses</h4>
+            <p class="text-white/60 text-xs sm:text-sm">Fitur Gratis</p>
+           </div>
+          </div>
+          <div class="flex items-start space-x-3">
+           <div class="w-10 h-10 sm:w-12 sm:h-12 bg-amber-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-amber-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+           </div>
+           <div>
+            <h4 class="font-semibold text-white text-sm sm:text-base">Tim Profesional</h4>
+            <p class="text-white/60 text-xs sm:text-sm">Berpengalaman</p>
+           </div>
+          </div>
+          <div class="flex items-start space-x-3">
+           <div class="w-10 h-10 sm:w-12 sm:h-12 bg-amber-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-amber-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+           </div>
+           <div>
+            <h4 class="font-semibold text-white text-sm sm:text-base">Kepuasan</h4>
+            <p class="text-white/60 text-xs sm:text-sm">Prioritas utama</p>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Kategori Section -->
+     <section id="services" class="py-16 sm:py-24 bg-neutral-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+       <div class="text-center mb-12 sm:mb-16"><span class="inline-block px-4 py-2 bg-amber-500/20 text-amber-400 rounded-full text-xs sm:text-sm font-medium mb-4"> Layanan Kami </span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">Kategori Media &amp; Bahan Ajar</h2>
+        <p class="text-white/70 text-base sm:text-lg max-w-2xl mx-auto">Pilih kategori jenjang pendidikan untuk melihat berbagai Media &amp; Bahan Ajar</p>
+       </div>
+       <div class="space-y-6"><!-- Top Row: 4 Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+         <div class="cat-card cursor-pointer group" onclick="showPage('kategori', 'paud-tk')">
+          <div class="relative aspect-square rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-pink-400 to-rose-600 shadow-lg shadow-pink-500/20 p-4 sm:p-6 transition-all duration-300 group-hover:scale-105">
+           <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 mb-2 sm:mb-3 bg-white/20 rounded-xl sm:rounded-2xl flex items-center justify-center backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+             <svg class="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+             </svg>
+            </div>
+            <h3 class="text-white font-bold text-sm sm:text-base text-center">PAUD/TK</h3>
+           </div>
+          </div>
+         </div>
+         <div class="cat-card cursor-pointer group" onclick="showPage('kategori', 'sd')">
+          <div class="relative aspect-square rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-orange-400 to-amber-600 shadow-lg shadow-orange-500/20 p-4 sm:p-6 transition-all duration-300 group-hover:scale-105">
+           <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 mb-2 sm:mb-3 bg-white/20 rounded-xl sm:rounded-2xl flex items-center justify-center backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+             <svg class="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+             </svg>
+            </div>
+            <h3 class="text-white font-bold text-sm sm:text-base text-center">SD</h3>
+           </div>
+          </div>
+         </div>
+         <div class="cat-card cursor-pointer group" onclick="showPage('kategori', 'smp')">
+          <div class="relative aspect-square rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-blue-400 to-indigo-600 shadow-lg shadow-blue-500/20 p-4 sm:p-6 transition-all duration-300 group-hover:scale-105">
+           <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 mb-2 sm:mb-3 bg-white/20 rounded-xl sm:rounded-2xl flex items-center justify-center backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+             <svg class="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+             </svg>
+            </div>
+            <h3 class="text-white font-bold text-sm sm:text-base text-center">SMP</h3>
+           </div>
+          </div>
+         </div>
+         <div class="cat-card cursor-pointer group" onclick="showPage('kategori', 'sma')">
+          <div class="relative aspect-square rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-emerald-400 to-teal-600 shadow-lg shadow-emerald-500/20 p-4 sm:p-6 transition-all duration-300 group-hover:scale-105">
+           <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 mb-2 sm:mb-3 bg-white/20 rounded-xl sm:rounded-2xl flex items-center justify-center backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+             <svg class="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
+             </svg>
+            </div>
+            <h3 class="text-white font-bold text-sm sm:text-base text-center">SMA</h3>
+           </div>
+          </div>
+         </div>
+        </div><!-- Bottom Row: 3 Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4 sm:gap-6 lg:max-w-3xl lg:mx-auto lg:w-full">
+         <div class="cat-card cursor-pointer group" onclick="showPage('kategori', 'smk')">
+          <div class="relative aspect-square rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-purple-400 to-violet-600 shadow-lg shadow-purple-500/20 p-4 sm:p-6 transition-all duration-300 group-hover:scale-105">
+           <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 mb-2 sm:mb-3 bg-white/20 rounded-xl sm:rounded-2xl flex items-center justify-center backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+             <svg class="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085" />
+             </svg>
+            </div>
+            <h3 class="text-white font-bold text-sm sm:text-base text-center">SMK</h3>
+           </div>
+          </div>
+         </div>
+         <div class="cat-card cursor-pointer group" onclick="showPage('kategori', 'game-pid')">
+          <div class="relative aspect-square rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-red-400 to-pink-600 shadow-lg shadow-red-500/20 p-4 sm:p-6 transition-all duration-300 group-hover:scale-105">
+           <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 mb-2 sm:mb-3 bg-white/20 rounded-xl sm:rounded-2xl flex items-center justify-center backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+             <svg class="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+             </svg>
+            </div>
+            <h3 class="text-white font-bold text-sm sm:text-base text-center">Game PID</h3>
+           </div>
+          </div>
+         </div>
+         <div class="cat-card cursor-pointer group" onclick="showPage('kategori', 'lainnya')">
+          <div class="relative aspect-square rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-slate-400 to-slate-600 shadow-lg shadow-slate-500/20 p-4 sm:p-6 transition-all duration-300 group-hover:scale-105">
+           <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 mb-2 sm:mb-3 bg-white/20 rounded-xl sm:rounded-2xl flex items-center justify-center backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+             <svg class="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6.75 12a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM12.75 12a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM18.75 12a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+             </svg>
+            </div>
+            <h3 class="text-white font-bold text-sm sm:text-base text-center">Lainnya</h3>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Testimoni Section -->
+     <section id="testimoni" class="py-16 sm:py-24 bg-neutral-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+       <div class="text-center mb-12 sm:mb-16"><span class="inline-block px-4 py-2 bg-amber-500/20 text-amber-400 rounded-full text-xs sm:text-sm font-medium mb-4"> 💬 Testimoni </span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">Apa Kata Mereka?</h2>
+        <p class="text-white/70 text-base sm:text-lg max-w-2xl mx-auto">Cerita inspiratif dari para pengguna yang telah merasakan manfaat dari platform kami</p>
+       </div>
+       <div id="testimoni-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+       <div id="testimoni-empty" class="hidden py-16 text-center">
+        <div class="w-20 h-20 mx-auto mb-4 bg-neutral-700 rounded-full flex items-center justify-center">
+         <svg class="w-10 h-10 text-white/30" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+         </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-white mb-2">Belum Ada Testimoni</h3>
+        <p class="text-white/60">Jadilah yang pertama memberikan testimoni!</p>
+       </div>
+       <div class="text-center mt-10"><button onclick="openTestimoniAdmin()" class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-neutral-900 font-bold px-6 py-3 rounded-xl transition-all shadow-lg shadow-amber-500/30">
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+         </svg> Tambah Testimoni </button>
+       </div>
+      </div>
+     </section><!-- Contact Section -->
+     <section id="contact" class="py-16 sm:py-24 bg-neutral-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+       <div class="text-center mb-12"><span class="inline-block px-4 py-2 bg-amber-500/20 text-amber-400 rounded-full text-xs sm:text-sm font-medium mb-4"> Hubungi Kami </span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">Mari Berkolaborasi</h2>
+        <p class="text-white/70 text-base sm:text-lg max-w-2xl mx-auto">Tertarik untuk berkontribusi atau memiliki pertanyaan? Hubungi kami!</p>
+       </div>
+       <div class="max-w-lg mx-auto">
+        <div class="bg-neutral-800 rounded-2xl p-6 sm:p-8 border border-neutral-700"><a href="https://datapercobaan.my.canva.site/fitur-ajukan-konten" target="_blank" rel="noopener noreferrer" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-neutral-900 font-bold px-8 py-4 rounded-xl transition-all flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg> Pusat Bantuan </a>
+        </div>
+       </div>
+      </div>
+     </section><!-- Footer -->
+     <footer class="bg-neutral-950 border-t border-neutral-800"><!-- Main Footer -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12"><!-- Brand Column -->
+        <div class="lg:col-span-1"><a href="#home" onclick="showPage('home')" class="inline-block text-2xl font-bold text-white mb-4"> <span class="text-amber-500">Studio</span>lpg </a>
+         <p class="text-white/60 text-sm leading-relaxed mb-6">Studiolpg adalah platform media &amp; bahan ajar gratis untuk mendukung pembelajaran yang kreatif dan menyenangkan.</p><!-- Social Media -->
+         <div class="flex items-center gap-3"><a href="https://s.id/youtube-noviyalpg" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-neutral-800 hover:bg-red-600 flex items-center justify-center text-white/60 hover:text-white transition-all duration-300" title="YouTube">
+           <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+           </svg></a> <a href="https://s.id/ig-noviyalpg" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-neutral-800 hover:bg-gradient-to-br hover:from-purple-600 hover:to-pink-500 flex items-center justify-center text-white/60 hover:text-white transition-all duration-300" title="Instagram">
+           <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+           </svg></a> <a href="https://www.tiktok.com/@noviya.lpg?_t=ZS-8tafgg6Eeyl&amp;_r=1" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-neutral-800 hover:bg-black flex items-center justify-center text-white/60 hover:text-white transition-all duration-300 hover:ring-2 hover:ring-cyan-400" title="TikTok">
+           <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+           </svg></a> <a href="https://www.facebook.com/noviyalpg/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-neutral-800 hover:bg-blue-600 flex items-center justify-center text-white/60 hover:text-white transition-all duration-300" title="Facebook">
+           <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+           </svg></a>
+         </div>
+        </div><!-- Quick Links -->
+        <div>
+         <h4 class="text-white font-bold text-lg mb-4">Menu Utama</h4>
+         <ul class="space-y-3">
+          <li><a href="#home" onclick="showPage('home')" class="text-white/60 hover:text-amber-400 transition-colors text-sm flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>Beranda</a></li>
+          <li><a href="#about" onclick="scrollToSection('about')" class="text-white/60 hover:text-amber-400 transition-colors text-sm flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>Tentang Kami</a></li>
+          <li><a href="#services" onclick="scrollToSection('services')" class="text-white/60 hover:text-amber-400 transition-colors text-sm flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>Kategori</a></li>
+          <li><a href="#testimoni" onclick="scrollToSection('testimoni')" class="text-white/60 hover:text-amber-400 transition-colors text-sm flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>Testimoni</a></li>
+          <li><a href="#" onclick="showPage('kontributor'); return false;" class="text-white/60 hover:text-amber-400 transition-colors text-sm flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>Kontributor</a></li>
+         </ul>
+        </div><!-- Kategori -->
+        <div>
+         <h4 class="text-white font-bold text-lg mb-4">Kategori Jenjang</h4>
+         <ul class="space-y-3">
+          <li><a href="#" onclick="showPage('kategori', 'paud-tk'); return false;" class="text-white/60 hover:text-amber-400 transition-colors text-sm flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>PAUD/TK</a></li>
+          <li><a href="#" onclick="showPage('kategori', 'sd'); return false;" class="text-white/60 hover:text-amber-400 transition-colors text-sm flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>SD</a></li>
+          <li><a href="#" onclick="showPage('kategori', 'smp'); return false;" class="text-white/60 hover:text-amber-400 transition-colors text-sm flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>SMP</a></li>
+          <li><a href="#" onclick="showPage('kategori', 'sma'); return false;" class="text-white/60 hover:text-amber-400 transition-colors text-sm flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>SMA</a></li>
+          <li><a href="#" onclick="showPage('kategori', 'smk'); return false;" class="text-white/60 hover:text-amber-400 transition-colors text-sm flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>SMK</a></li>
+          <li><a href="#" onclick="showPage('kategori', 'game-pid'); return false;" class="text-white/60 hover:text-amber-400 transition-colors text-sm flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>Game PID</a></li>
+          <li><a href="#" onclick="showPage('kategori', 'lainnya'); return false;" class="text-white/60 hover:text-amber-400 transition-colors text-sm flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>Lainnya</a></li>
+         </ul>
+        </div><!-- Contact & CTA -->
+        <div>
+         <h4 class="text-white font-bold text-lg mb-4">Hubungi Kami</h4>
+         <div class="space-y-4">
+          <div class="flex items-start gap-3">
+           <div class="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+           </div>
+           <div>
+            <p class="text-white/40 text-xs mb-1">Email</p><a href="mailto:noviyachannel@gmail.com" class="text-white/80 hover:text-amber-400 text-sm transition-colors">noviyachannel@gmail.com</a>
+           </div>
+          </div>
+          <div class="flex items-start gap-3">
+           <div class="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+           </div>
+           <div>
+            <p class="text-white/40 text-xs mb-1">Lokasi</p>
+            <p class="text-white/80 text-sm">Indonesia 🇮🇩</p>
+           </div>
+          </div>
+         </div><!-- CTA Button -->
+         <div class="mt-6"><a href="https://s.id/kontribusi-noviyalpg-studio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-neutral-900 font-bold px-5 py-3 rounded-xl text-sm transition-all shadow-lg shadow-amber-500/20">
+           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+           </svg> Kontribusi Sekarang </a>
+         </div>
+        </div>
+       </div>
+      </div><!-- Bottom Footer -->
+      <div class="border-t border-neutral-800">
+       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+         <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
+          <p class="text-white/40 text-sm">© 2024 Studiolpg. All rights reserved.</p><span class="hidden sm:inline text-white/20">|</span>
+          <p class="text-white/40 text-xs">Made with ❤️ in Indonesia</p>
+         </div>
+         <div class="flex items-center gap-4"><a href="https://datapercobaan.my.canva.site/kebijakan-privasi-aplikasi-noviyalpg-studio" target="_blank" rel="noopener noreferrer" class="text-white/40 hover:text-white/70 text-xs transition-colors">Kebijakan Privasi</a> <span class="text-white/20">|</span> <a href="https://datapercobaan.my.canva.site/syarat-dan-ketentuan-noviyalpg-studio" target="_blank" rel="noopener noreferrer" class="text-white/40 hover:text-white/70 text-xs transition-colors">Syarat &amp; Ketentuan</a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </footer>
+    </div><!-- KONTRIBUTOR PAGE -->
+    <div id="page-kontributor" class="hidden pt-16">
+     <section class="min-h-screen bg-gradient-to-b from-neutral-900 via-neutral-900 to-neutral-800">
+      <div class="relative overflow-hidden">
+       <div class="absolute inset-0 bg-gradient-to-r from-amber-500/10 via-purple-500/10 to-pink-500/10"></div>
+       <div class="absolute top-0 left-1/4 w-96 h-96 bg-amber-500/20 rounded-full blur-3xl"></div>
+       <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl"></div>
+       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-12"><button onclick="showPage('home')" class="inline-flex items-center text-amber-400 hover:text-amber-300 transition-colors group mb-6">
+         <svg class="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+         </svg> Kembali ke Beranda </button>
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+         <div>
+          <div class="flex items-center gap-3 mb-4">
+           <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/30">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+            </svg>
+           </div>
+           <div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white">Leaderboard</h1>
+            <p class="text-white/60 text-sm sm:text-base">Trailblazer Kontributor</p>
+           </div>
+          </div>
+         </div><button onclick="openKontributorAdmin()" class="self-start lg:self-center inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white px-6 py-3 rounded-xl text-sm font-bold transition-all shadow-lg shadow-purple-500/30">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+          </svg> Kelola Kontributor </button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8">
+         <div class="bg-neutral-800/50 backdrop-blur-sm rounded-2xl p-4 border border-neutral-700/50">
+          <div class="flex items-center gap-3">
+           <div class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center">
+            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+           </div>
+           <div>
+            <p id="lb-stat-total" class="text-2xl font-bold text-white">0</p>
+            <p class="text-white/50 text-xs">Kontributor</p>
+           </div>
+          </div>
+         </div>
+         <div class="bg-neutral-800/50 backdrop-blur-sm rounded-2xl p-4 border border-neutral-700/50">
+          <div class="flex items-center gap-3">
+           <div class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center">
+            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+           </div>
+           <div>
+            <p id="lb-stat-points" class="text-2xl font-bold text-white">0</p>
+            <p class="text-white/50 text-xs">Total Poin</p>
+           </div>
+          </div>
+         </div>
+         <div class="bg-neutral-800/50 backdrop-blur-sm rounded-2xl p-4 border border-neutral-700/50">
+          <div class="flex items-center gap-3">
+           <div class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center">
+            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+           </div>
+           <div>
+            <p id="lb-stat-avg" class="text-2xl font-bold text-white">0</p>
+            <p class="text-white/50 text-xs">Rata-rata</p>
+           </div>
+          </div>
+         </div>
+         <div class="bg-neutral-800/50 backdrop-blur-sm rounded-2xl p-4 border border-neutral-700/50">
+          <div class="flex items-center gap-3">
+           <div class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center">
+            <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+           </div>
+           <div>
+            <p id="lb-stat-max" class="text-2xl font-bold text-white">0</p>
+            <p class="text-white/50 text-xs">Poin Tertinggi</p>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 pb-16">
+       <div class="bg-neutral-800/50 backdrop-blur-sm rounded-2xl border border-neutral-700/50 overflow-hidden">
+        <div class="flex items-center justify-between p-4 border-b border-neutral-700/50">
+         <div class="flex items-center gap-6"><button class="tab-btn active text-white font-semibold pb-1" onclick="switchTab('all')">Semua</button> <button class="tab-btn text-white/60 font-semibold pb-1" onclick="switchTab('top10')">Top 10</button>
+         </div>
+         <div class="relative">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg><input type="text" id="lb-search" placeholder="Cari..." class="bg-neutral-700/50 border border-neutral-600 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder-white/40 focus:outline-none focus:border-amber-500 w-40 sm:w-48" oninput="filterLeaderboard(this.value)">
+         </div>
+        </div>
+        <div id="leaderboard-list" class="divide-y divide-neutral-700/30 max-h-[500px] overflow-auto hide-scrollbar"></div>
+        <div id="empty-leaderboard" class="hidden py-16 text-center">
+         <div class="w-20 h-20 mx-auto mb-4 bg-neutral-700/50 rounded-full flex items-center justify-center">
+          <svg class="w-10 h-10 text-white/30" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+         </div>
+         <h3 class="text-white font-semibold text-lg mb-2">Belum Ada Kontributor</h3>
+         <p class="text-white/60 text-sm">Jadilah yang pertama berkontribusi!</p>
+        </div>
+       </div>
+      </div>
+     </section>
+    </div><!-- KATEGORI PAGE -->
+    <div id="page-kategori" class="hidden pt-16">
+     <section class="py-8 sm:py-12 bg-neutral-900 min-h-screen">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+       <div class="flex items-center justify-between mb-6"><button onclick="showPage('home'); setTimeout(() => scrollToSection('services'), 100)" class="inline-flex items-center text-amber-400 hover:text-amber-300 transition-colors group">
+         <svg class="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+         </svg> Kembali ke Layanan </button>
+       </div>
+       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <div id="kategori-header"></div><button onclick="openKontenAdmin()" class="self-start sm:self-center inline-flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all shadow-lg shadow-emerald-500/30">
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+         </svg> Kelola Konten </button>
+       </div><!-- Filter & Search Section -->
+       <div class="bg-neutral-800/50 backdrop-blur-sm rounded-2xl border border-neutral-700/50 p-4 mb-6">
+        <div class="flex flex-col lg:flex-row gap-4"><!-- Search Bar -->
+         <div class="flex-1 relative">
+          <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg><input type="text" id="kategori-search" placeholder="Cari media atau bahan ajar..." class="w-full bg-neutral-900/80 border border-neutral-600 rounded-xl pl-12 pr-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/50 transition-all" oninput="filterKategoriContent()">
+         </div><!-- Filter Buttons -->
+         <div class="flex items-center gap-2 flex-wrap"><span class="text-white/60 text-sm hidden sm:inline">Jenis:</span> <button onclick="setJenisFilter('semua')" id="filter-semua" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-amber-500 text-neutral-900"> Semua </button> <button onclick="setJenisFilter('Media Ajar')" id="filter-media" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-neutral-700 text-white/80 hover:bg-neutral-600"> <span class="flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg> Media Ajar </span> </button> <button onclick="setJenisFilter('Bahan Ajar')" id="filter-bahan" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-neutral-700 text-white/80 hover:bg-neutral-600"> <span class="flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg> Bahan Ajar </span> </button> <!-- Fase Filter --> <span class="text-white/40 mx-1 hidden sm:inline">|</span> <span class="text-white/60 text-sm hidden sm:inline">Fase:</span> <select id="filter-fase" onchange="setFaseFilter(this.value)" class="bg-neutral-700 border border-neutral-600 rounded-xl px-4 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-amber-500 transition-all cursor-pointer"> <option value="semua">Semua Fase</option> <option value="Fase Fondasi">Fase Fondasi</option> <option value="Fase A">Fase A</option> <option value="Fase B">Fase B</option> <option value="Fase C">Fase C</option> <option value="Fase D">Fase D</option> <option value="Fase E">Fase E</option> <option value="Fase F">Fase F</option> <option value="Lainnya">Lainnya</option> </select>
+         </div>
+        </div><!-- Results count -->
+        <div class="mt-4 pt-4 border-t border-neutral-700/50 flex items-center justify-between">
+         <p id="hasil-filter" class="text-white/60 text-sm">Menampilkan <span id="jumlah-hasil" class="text-amber-400 font-semibold">0</span> konten</p><button onclick="resetFilter()" id="reset-filter-btn" class="hidden text-amber-400 hover:text-amber-300 text-sm font-medium flex items-center gap-1 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg> Reset Filter </button>
+        </div>
+       </div>
+       <div id="empty-state" class="hidden py-16 text-center">
+        <div class="w-20 h-20 mx-auto mb-4 bg-neutral-800 rounded-full flex items-center justify-center">
+         <svg class="w-10 h-10 text-white/30" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-white mb-2">Konten tidak ditemukan</h3>
+        <p class="text-white/60">Belum ada konten untuk kategori ini</p>
+       </div>
+       <div id="kategori-gallery" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div><!-- Pagination -->
+       <div id="pagination-controls" class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4"><button onclick="previousPage()" class="flex items-center gap-2 px-4 py-2 bg-neutral-700 hover:bg-neutral-600 text-white rounded-lg transition-colors text-sm">
+         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+         </svg> Sebelumnya </button>
+        <div id="page-numbers" class="flex items-center gap-1"></div><button onclick="nextPage()" class="flex items-center gap-2 px-4 py-2 bg-neutral-700 hover:bg-neutral-600 text-white rounded-lg transition-colors text-sm"> Selanjutnya 
+         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+         </svg></button>
+       </div>
+      </div>
+     </section>
+    </div>
+   </main>
+  </div><!-- Kontributor Admin Modal -->
+  <div id="kontributor-admin-modal" class="fixed inset-0 z-[100] hidden">
+   <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeKontributorAdmin()"></div>
+   <div class="fixed inset-0 flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl max-h-[90%] bg-neutral-900 rounded-2xl border border-neutral-700 overflow-hidden flex flex-col animate-slideUp shadow-2xl">
+     <div class="flex items-center justify-between p-4 sm:p-6 border-b border-neutral-700">
+      <h2 class="text-xl font-bold text-white">Admin Kontributor</h2><button onclick="closeKontributorAdmin()" class="w-10 h-10 rounded-full bg-neutral-800 hover:bg-neutral-700 flex items-center justify-center text-white/60 hover:text-white transition-colors">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+     </div>
+     <div class="flex-1 overflow-auto p-4 sm:p-6">
+      <div id="kontributor-login" class="max-w-sm mx-auto py-8">
+       <div class="text-center mb-8">
+        <div class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-purple-400 to-pink-500 rounded-2xl flex items-center justify-center shadow-lg">
+         <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+         </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Login Admin</h3>
+        <p class="text-white/60 text-sm">Masukkan password untuk mengelola kontributor</p>
+       </div>
+       <form id="kontributor-login-form" class="space-y-4">
+        <div><label for="kontributor-password" class="block text-white/70 text-sm mb-2">Password</label> <input type="password" id="kontributor-password" class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-purple-500 transition-colors" placeholder="Masukkan password">
+         <p id="kontributor-login-error" class="hidden mt-2 text-red-400 text-sm">Password salah!</p>
+        </div><button type="submit" class="w-full bg-purple-500 hover:bg-purple-600 text-white font-bold px-6 py-3 rounded-xl transition-all">Masuk</button>
+       </form>
+      </div>
+      <div id="kontributor-panel" class="hidden">
+       <form id="kontributor-form" class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+         <div class="sm:col-span-2"><label class="block text-white/70 text-sm mb-2">Nama <span class="text-red-400">*</span></label> <input type="text" id="kb-nama" required class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-purple-500 transition-colors" placeholder="Nama lengkap">
+         </div>
+         <div><label class="block text-white/70 text-sm mb-2">Instansi</label> <input type="text" id="kb-instansi" class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-purple-500 transition-colors" placeholder="Nama sekolah/institusi">
+         </div>
+         <div><label class="block text-white/70 text-sm mb-2">Negara</label> <input type="text" id="kb-country" value="Indonesia" class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-purple-500 transition-colors">
+         </div>
+         <div><label class="block text-white/70 text-sm mb-2">Poin</label> <input type="number" id="kb-point" value="0" min="0" class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-purple-500 transition-colors">
+         </div>
+         <div><label class="block text-white/70 text-sm mb-2">Level</label> <select id="kb-level" class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"> <option value="1">Level 1 - Newbie</option> <option value="2">Level 2 - Contributor</option> <option value="3">Level 3 - Active</option> <option value="4">Level 4 - Expert</option> <option value="5">Level 5 - Master</option> </select>
+         </div>
+         <div class="sm:col-span-2"><label class="block text-white/70 text-sm mb-2">Badge</label> <select id="kb-badge" class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors"> <option value="">Tanpa Badge</option> <option value="trailblazer">🔥 Trailblazer</option> <option value="pioneer">��� Pioneer</option> <option value="champion">🏆 Champion</option> </select>
+         </div>
+        </div><button type="submit" id="kontributor-submit-btn" class="w-full bg-purple-500 hover:bg-purple-600 text-white font-bold px-6 py-4 rounded-xl transition-all">Tambah Kontributor</button>
+       </form>
+       <div class="mt-6">
+        <h3 class="text-lg font-bold text-white mb-4">Daftar Kontributor</h3>
+        <div id="kontributor-list" class="space-y-3 max-h-60 overflow-auto hide-scrollbar"></div>
+        <div id="kontributor-empty-list" class="hidden py-8 text-center">
+         <p class="text-white/60">Belum ada kontributor</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- Konten Admin Modal -->
+  <div id="konten-admin-modal" class="fixed inset-0 z-[100] hidden">
+   <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeKontenAdmin()"></div>
+   <div class="fixed inset-0 flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl max-h-[90%] bg-neutral-900 rounded-2xl border border-neutral-700 overflow-hidden flex flex-col animate-slideUp shadow-2xl">
+     <div class="flex items-center justify-between p-4 sm:p-6 border-b border-neutral-700">
+      <h2 class="text-xl font-bold text-white">Admin Konten</h2><button onclick="closeKontenAdmin()" class="w-10 h-10 rounded-full bg-neutral-800 hover:bg-neutral-700 flex items-center justify-center text-white/60 hover:text-white transition-colors">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+     </div>
+     <div class="flex-1 overflow-auto p-4 sm:p-6">
+      <div id="konten-login" class="max-w-sm mx-auto py-8">
+       <div class="text-center mb-8">
+        <div class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-2xl flex items-center justify-center shadow-lg">
+         <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+         </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Login Admin</h3>
+        <p class="text-white/60 text-sm">Masukkan password untuk mengelola konten</p>
+       </div>
+       <form id="konten-login-form" class="space-y-4">
+        <div><label for="konten-password" class="block text-white/70 text-sm mb-2">Password</label> <input type="password" id="konten-password" class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-emerald-500 transition-colors" placeholder="Masukkan password">
+         <p id="konten-login-error" class="hidden mt-2 text-red-400 text-sm">Password salah!</p>
+        </div><button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-xl transition-all">Masuk</button>
+       </form>
+      </div>
+      <div id="konten-panel" class="hidden"><!-- Tab Menu -->
+       <div class="flex items-center gap-4 mb-6 border-b border-neutral-700 pb-4"><button type="button" onclick="switchKontenTab('tambah')" id="konten-tab-tambah" class="konten-tab-btn relative text-amber-400 font-semibold pb-2 transition-colors"> <span class="flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+          </svg> Tambah Konten </span> <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-amber-400 rounded-full"></span> </button> <button type="button" onclick="switchKontenTab('daftar')" id="konten-tab-daftar" class="konten-tab-btn relative text-white/60 font-semibold pb-2 transition-colors hover:text-white"> <span class="flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+          </svg> Daftar Konten <span id="konten-count-badge" class="bg-emerald-500 text-white text-xs px-2 py-0.5 rounded-full">0</span> </span> </button>
+       </div><!-- Tambah Konten Panel -->
+       <div id="konten-tambah-panel">
+        <form id="konten-form" class="space-y-4">
+         <div class="grid sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2"><label class="block text-white/70 text-sm mb-2">Judul <span class="text-red-400">*</span></label> <input type="text" id="kt-judul" required class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-emerald-500 transition-colors" placeholder="Judul media/bahan ajar">
+          </div>
+          <div><label class="block text-white/70 text-sm mb-2">Jenjang <span class="text-red-400">*</span></label> <select id="kt-jenjang" required class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition-colors"> <option value="">Pilih Jenjang</option> <option value="paud-tk">PAUD/TK</option> <option value="sd">SD</option> <option value="smp">SMP</option> <option value="sma">SMA</option> <option value="smk">SMK</option> <option value="game-pid">Game PID</option> <option value="lainnya">Lainnya</option> </select>
+          </div>
+          <div><label class="block text-white/70 text-sm mb-2">Jenis <span class="text-red-400">*</span></label> <select id="kt-jenis" required class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition-colors"> <option value="">Pilih Jenis</option> <option value="Media Ajar">Media Ajar</option> <option value="Bahan Ajar">Bahan Ajar</option> </select>
+          </div>
+          <div><label class="block text-white/70 text-sm mb-2">Fase</label> <select id="kt-fase" onchange="updateMapelOptions()" class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition-colors"> <option value="">Pilih Fase</option> <option value="Fase Fondasi">Fase Fondasi</option> <option value="Fase A">Fase A</option> <option value="Fase B">Fase B</option> <option value="Fase C">Fase C</option> <option value="Fase D">Fase D</option> <option value="Fase E">Fase E</option> <option value="Fase F">Fase F</option> </select>
+          </div>
+          <div><label class="block text-white/70 text-sm mb-2">Mata Pelajaran</label> <select id="kt-mapel" class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition-colors"> <option value="">Pilih Fase terlebih dahulu</option> </select>
+          </div>
+          <div><label class="block text-white/70 text-sm mb-2">Kelas</label> <select id="kt-kelas" class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition-colors"> <option value="">Pilih Fase terlebih dahulu</option> </select>
+          </div>
+          <div><label class="block text-white/70 text-sm mb-2">Kontributor</label> <select id="kt-kontributor" class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition-colors"> <option value="">Pilih Kontributor</option> </select>
+          </div>
+          <div><label class="block text-white/70 text-sm mb-2">Rating</label> <select id="kt-rating" class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition-colors"> <option value="0">Belum ada rating</option> <option value="1">⭐ 1</option> <option value="2">��⭐ 2</option> <option value="3">⭐⭐⭐ 3</option> <option value="4">⭐⭐⭐⭐ 4</option> <option value="5">⭐⭐⭐⭐⭐ 5</option> </select>
+          </div>
+          <div class="sm:col-span-2"><label class="block text-white/70 text-sm mb-2">Link <span class="text-red-400">*</span></label> <input type="url" id="kt-link" required class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-emerald-500 transition-colors" placeholder="https://...">
+          </div>
+         </div><button type="submit" id="konten-submit-btn" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-4 rounded-xl transition-all">Tambah Konten</button>
+        </form>
+       </div><!-- Daftar Konten Panel -->
+       <div id="konten-daftar-panel" class="hidden"><!-- Search & Filter -->
+        <div class="mb-4">
+         <div class="relative">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg><input type="text" id="konten-search" placeholder="Cari konten..." class="w-full bg-neutral-800 border border-neutral-700 rounded-xl pl-10 pr-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-emerald-500 transition-colors" oninput="filterKontenList()">
+         </div>
+        </div><!-- Content List -->
+        <div id="konten-list" class="space-y-3 max-h-96 overflow-auto hide-scrollbar"></div>
+        <div id="konten-empty-list" class="hidden py-12 text-center">
+         <div class="w-16 h-16 mx-auto mb-4 bg-neutral-800 rounded-full flex items-center justify-center">
+          <svg class="w-8 h-8 text-white/30" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+         </div>
+         <h3 class="text-white font-semibold mb-1">Belum Ada Konten</h3>
+         <p class="text-white/60 text-sm">Tambahkan konten pertama Anda</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- Testimoni Admin Modal -->
+  <div id="testimoni-admin-modal" class="fixed inset-0 z-[100] hidden">
+   <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeTestimoniAdmin()"></div>
+   <div class="fixed inset-0 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg max-h-[90%] bg-neutral-900 rounded-2xl border border-neutral-700 overflow-hidden flex flex-col animate-slideUp shadow-2xl">
+     <div class="flex items-center justify-between p-4 sm:p-6 border-b border-neutral-700">
+      <div class="flex items-center gap-4">
+       <h2 class="text-xl font-bold text-white">Tambah Testimoni</h2><!-- Tab buttons -->
+       <div class="flex items-center gap-1 bg-neutral-800 rounded-lg p-1"><button type="button" onclick="switchTestimoniTab('tambah')" id="testi-tab-tambah" class="testi-tab-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-amber-500 text-neutral-900 transition-all">Tambah</button> <button type="button" onclick="switchTestimoniTab('kelola')" id="testi-tab-kelola" class="testi-tab-btn px-3 py-1.5 rounded-md text-xs font-semibold text-white/60 hover:text-white transition-all">Kelola</button>
+       </div>
+      </div><button onclick="closeTestimoniAdmin()" class="w-10 h-10 rounded-full bg-neutral-800 hover:bg-neutral-700 flex items-center justify-center text-white/60 hover:text-white transition-colors">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+     </div>
+     <div class="flex-1 overflow-auto p-4 sm:p-6"><!-- Tambah Testimoni Panel -->
+      <div id="testi-tambah-panel">
+       <form id="testimoni-form" class="space-y-4">
+        <div><label class="block text-white/70 text-sm mb-2">Nama <span class="text-red-400">*</span></label> <input type="text" id="ts-nama" required class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-amber-500 transition-colors" placeholder="Nama lengkap">
+        </div>
+        <div><label class="block text-white/70 text-sm mb-2">Jabatan/Profesi</label> <input type="text" id="ts-jabatan" class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-amber-500 transition-colors" placeholder="Contoh: Guru SD, Mahasiswa, dll">
+        </div>
+        <div><label class="block text-white/70 text-sm mb-2">Pesan Testimoni <span class="text-red-400">*</span></label> <textarea id="ts-pesan" required rows="4" class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-amber-500 transition-colors resize-none" placeholder="Tulis testimoni Anda..."></textarea>
+        </div>
+        <div><label class="block text-white/70 text-sm mb-2">Rating</label>
+         <div class="flex items-center gap-1"><button type="button" onclick="setTestimoniRating(1)" class="testi-star w-10 h-10 text-2xl text-white/30 hover:text-amber-400 transition-colors rounded-lg hover:bg-amber-500/10" data-rating="1">★</button> <button type="button" onclick="setTestimoniRating(2)" class="testi-star w-10 h-10 text-2xl text-white/30 hover:text-amber-400 transition-colors rounded-lg hover:bg-amber-500/10" data-rating="2">★</button> <button type="button" onclick="setTestimoniRating(3)" class="testi-star w-10 h-10 text-2xl text-white/30 hover:text-amber-400 transition-colors rounded-lg hover:bg-amber-500/10" data-rating="3">★</button> <button type="button" onclick="setTestimoniRating(4)" class="testi-star w-10 h-10 text-2xl text-white/30 hover:text-amber-400 transition-colors rounded-lg hover:bg-amber-500/10" data-rating="4">★</button> <button type="button" onclick="setTestimoniRating(5)" class="testi-star w-10 h-10 text-2xl text-white/30 hover:text-amber-400 transition-colors rounded-lg hover:bg-amber-500/10" data-rating="5">★</button> <span id="rating-text" class="ml-3 text-amber-400 font-semibold text-sm">5/5</span>
+         </div><input type="hidden" id="ts-rating" value="5">
+        </div><button type="submit" id="testimoni-submit-btn" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-neutral-900 font-bold px-6 py-4 rounded-xl transition-all">Kirim Testimoni</button>
+       </form>
+      </div><!-- Kelola Testimoni Panel -->
+      <div id="testi-kelola-panel" class="hidden"><!-- Login Form -->
+       <div id="testi-admin-login" class="max-w-sm mx-auto py-8">
+        <div class="text-center mb-8">
+         <div class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center shadow-lg">
+          <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+         </div>
+         <h3 class="text-xl font-bold text-white mb-2">Login Admin</h3>
+         <p class="text-white/60 text-sm">Masukkan password untuk mengelola testimoni</p>
+        </div>
+        <form id="testi-admin-login-form" class="space-y-4">
+         <div><label for="testi-admin-password" class="block text-white/70 text-sm mb-2">Password</label> <input type="password" id="testi-admin-password" class="w-full bg-neutral-800 border border-neutral-700 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-amber-500 transition-colors" placeholder="Masukkan password">
+          <p id="testi-admin-login-error" class="hidden mt-2 text-red-400 text-sm">Password salah!</p>
+         </div><button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-neutral-900 font-bold px-6 py-3 rounded-xl transition-all">Masuk</button>
+        </form>
+       </div><!-- Admin Panel -->
+       <div id="testi-admin-panel" class="hidden">
+        <div class="flex items-center justify-between mb-4">
+         <h3 class="text-lg font-bold text-white">Daftar Testimoni</h3><span class="text-white/60 text-sm"><span id="testi-count" class="text-amber-400 font-semibold">0</span> testimoni</span>
+        </div>
+        <div id="testi-admin-list" class="space-y-3 max-h-80 overflow-auto hide-scrollbar"></div>
+        <div id="testi-admin-empty" class="hidden py-12 text-center">
+         <div class="w-16 h-16 mx-auto mb-4 bg-neutral-800 rounded-full flex items-center justify-center">
+          <svg class="w-8 h-8 text-white/30" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+          </svg>
+         </div>
+         <h3 class="text-white font-semibold mb-1">Belum Ada Testimoni</h3>
+         <p class="text-white/60 text-sm">Testimoni akan muncul di sini</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-[120] hidden">
+   <div class="animate-slideUp bg-neutral-800 text-white px-6 py-3 rounded-full shadow-xl border border-neutral-700 flex items-center gap-2">
+    <svg id="toast-icon-success" class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+    </svg>
+    <svg id="toast-icon-error" class="w-5 h-5 text-red-400 hidden" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+    </svg><span id="toast-msg" class="text-sm">Berhasil</span>
+   </div>
+  </div>
+  <script>
+    const ADMIN_PASSWORD = 'iatah';
+    
+    const kategoriMeta = {
+      'paud-tk': { title: 'PAUD/TK', gradient: 'from-pink-400 to-rose-600' },
+      'sd': { title: 'SD', gradient: 'from-orange-400 to-amber-600' },
+      'smp': { title: 'SMP', gradient: 'from-blue-400 to-indigo-600' },
+      'sma': { title: 'SMA', gradient: 'from-emerald-400 to-teal-600' },
+      'smk': { title: 'SMK', gradient: 'from-purple-400 to-violet-600' },
+      'game-pid': { title: 'Game PID', gradient: 'from-red-400 to-pink-600' },
+      'lainnya': { title: 'Lainnya', gradient: 'from-slate-400 to-slate-600' }
+    };
+    
+    const levelNames = ['', 'Newbie', 'Contributor', 'Active', 'Expert', 'Master'];
+    const levelColors = ['', 'bg-gray-500', 'bg-blue-500', 'bg-emerald-500', 'bg-purple-500', 'bg-amber-500'];
+    
+    const kelasPerFase = {
+      'Fase Fondasi': ['Kelompok A', 'Kelompok B'],
+      'Fase A': ['Kelas 1', 'Kelas 2'],
+      'Fase B': ['Kelas 3', 'Kelas 4'],
+      'Fase C': ['Kelas 5', 'Kelas 6'],
+      'Fase D': ['Kelas 7', 'Kelas 8', 'Kelas 9'],
+      'Fase E': ['Kelas 10'],
+      'Fase F': ['Kelas 11', 'Kelas 12']
+    };
+    
+    const mapelPerFase = {
+      'Fase Fondasi': [
+        'Nilai Agama dan Budi Pekerti',
+        'Jati Diri',
+        'Literasi dan STEAM (Sains, Teknologi, Engineering, Seni, Matematika)',
+        'Sosial-Emosional',
+        'Fisik Motorik',
+        'Kognitif'
+      ],
+      'Fase A': [
+        'Pendidikan Pancasila',
+        'Bahasa Indonesia',
+        'Matematika',
+        'Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)',
+        'Seni dan Budaya',
+        'Pendidikan Agama dan Budi Pekerti',
+        'Bahasa Daerah'
+      ],
+      'Fase B': [
+        'Pendidikan Pancasila',
+        'Bahasa Indonesia',
+        'Matematika',
+        'Ilmu Pengetahuan Alam dan Sosial (IPAS)',
+        'Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)',
+        'Seni dan Budaya',
+        'Pendidikan Agama dan Budi Pekerti',
+        'Bahasa Daerah'
+      ],
+      'Fase C': [
+        'Pendidikan Pancasila',
+        'Bahasa Indonesia',
+        'Matematika',
+        'Ilmu Pengetahuan Alam dan Sosial (IPAS)',
+        'Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)',
+        'Seni dan Budaya',
+        'Pendidikan Agama dan Budi Pekerti',
+        'Bahasa Daerah'
+      ],
+      'Fase D': [
+        'Pendidikan Pancasila',
+        'Bahasa Indonesia',
+        'Matematika',
+        'Ilmu Pengetahuan Alam (IPA)',
+        'Ilmu Pengetahuan Sosial (IPS)',
+        'Bahasa Inggris',
+        'Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)',
+        'Informatika',
+        'Seni dan Budaya',
+        'Pendidikan Agama dan Budi Pekerti',
+        'Prakarya',
+        'Bahasa Daerah'
+      ],
+      'Fase E': [
+        'Pendidikan Pancasila',
+        'Bahasa Indonesia',
+        'Matematika',
+        'Bahasa Inggris',
+        'Informatika',
+        'Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)',
+        'Seni',
+        'Pendidikan Agama dan Budi Pekerti',
+        'Sejarah',
+        'Biologi',
+        'Fisika',
+        'Kimia',
+        'Geografi',
+        'Ekonomi',
+        'Sosiologi',
+        'Antropologi',
+        'Bahasa Asing'
+      ],
+      'Fase F': [
+        'Pendidikan Pancasila',
+        'Bahasa Indonesia',
+        'Bahasa Inggris',
+        'Matematika',
+        'Pendidikan Agama dan Budi Pekerti',
+        'Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)',
+        'Dasar Keahlian'
+      ]
+    };
+    const avatarColors = [
+      'from-pink-500 to-rose-500',
+      'from-blue-500 to-indigo-500',
+      'from-emerald-500 to-teal-500',
+      'from-purple-500 to-violet-500',
+      'from-orange-500 to-amber-500',
+      'from-cyan-500 to-blue-500',
+      'from-fuchsia-500 to-pink-500'
+    ];
+    
+    let allData = [];
+    let templatesData = [];
+    let kontributorData = [];
+    let testimoniData = [];
+    let currentKategori = null;
+    let currentTab = 'all';
+    let searchFilter = '';
+    let selectedTestimoniRating = 5;
+    let kategoriSearchFilter = '';
+    let jenisFilter = 'semua';
+    let faseFilter = 'semua';
+    let currentFullscreenIndex = 0;
+    let currentFullscreenItems = [];
+    let currentPage = 1;
+    const itemsPerPage = 12;
+    
+    const defaultConfig = {
+      studio_name: 'Studiolpg',
+      hero_title: 'media pembelajaran untuk mendukung proses belajar mengajar',
+      hero_subtitle: 'Kami menghadirkan pembelajaran yang kreatif dan menyenangkan bagi Anda dalam satu Platform'
+    };
+    
+    const dataHandler = {
+      onDataChanged(data) {
+        allData = data;
+        templatesData = data.filter(d => d.type === 'template');
+        kontributorData = data.filter(d => d.type === 'kontributor');
+        testimoniData = data.filter(d => d.type === 'testimoni');
+        
+        updateHomeStats();
+        if (currentKategori) renderGallery();
+        renderLeaderboard();
+        renderKontributorList();
+        updateKontributorOptions();
+        renderTestimoni();
+      }
+    };
+    
+    async function initApp() {
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) console.error('Data SDK init failed');
+      }
+      
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            document.getElementById('nav-logo').innerHTML = `<span class="text-amber-500">Studio</span>lpg`;
+            document.getElementById('hero-title').innerHTML = `<span class="text-white">Akses</span><span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500"> ${config.hero_title || defaultConfig.hero_title}</span>`;
+            document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+          },
+          mapToCapabilities: () => ({ recolorables: [], borderables: [], fontEditable: undefined, fontSizeable: undefined }),
+          mapToEditPanelValues: (config) => new Map([
+            ['studio_name', 'Studiolpg'],
+            ['hero_title', config.hero_title || defaultConfig.hero_title],
+            ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle]
+          ])
+        });
+      }
+      
+      setupEventListeners();
+      setTestimoniRating(5);
+    }
+    
+    function setupEventListeners() {
+      document.getElementById('kontributor-login-form').addEventListener('submit', handleKontributorLogin);
+      document.getElementById('kontributor-form').addEventListener('submit', handleKontributorSubmit);
+      document.getElementById('konten-login-form').addEventListener('submit', handleKontenLogin);
+      document.getElementById('konten-form').addEventListener('submit', handleKontenSubmit);
+      document.getElementById('testimoni-form').addEventListener('submit', handleTestimoniSubmit);
+      document.getElementById('testi-admin-login-form').addEventListener('submit', handleTestiAdminLogin);
+    }
+    
+    function updateHomeStats() {
+      document.getElementById('stat-total').textContent = templatesData.length;
+      document.getElementById('stat-kontributor').textContent = kontributorData.length;
+      document.getElementById('stat-total-point').textContent = kontributorData.reduce((sum, k) => sum + (k.point || 0), 0);
+    }
+    
+    function showPage(page, id = null) {
+      document.getElementById('page-home').classList.add('hidden');
+      document.getElementById('page-kategori').classList.add('hidden');
+      document.getElementById('page-kontributor').classList.add('hidden');
+      
+      if (page === 'home') {
+        document.getElementById('page-home').classList.remove('hidden');
+      } else if (page === 'kategori' && id) {
+        currentKategori = id;
+        kategoriSearchFilter = '';
+        jenisFilter = 'semua';
+        faseFilter = 'semua';
+        const searchInput = document.getElementById('kategori-search');
+        if (searchInput) searchInput.value = '';
+        const faseSelect = document.getElementById('filter-fase');
+        if (faseSelect) faseSelect.value = 'semua';
+        document.getElementById('page-kategori').classList.remove('hidden');
+        renderKategoriHeader(id);
+        setJenisFilter('semua');
+        renderGallery();
+      } else if (page === 'kontributor') {
+        document.getElementById('page-kontributor').classList.remove('hidden');
+        renderLeaderboard();
+      }
+      
+      window.scrollTo(0, 0);
+      closeMobileMenu();
+    }
+    
+    function scrollToSection(sectionId) {
+      showPage('home');
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+      return false;
+    }
+    
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+    
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+    
+    function renderKategoriHeader(id) {
+      const meta = kategoriMeta[id];
+      document.getElementById('kategori-header').innerHTML = `
+        <div class="inline-flex items-center gap-3 px-4 py-2 bg-gradient-to-r ${meta.gradient} rounded-full mb-4">
+          <span class="text-white font-bold">${meta.title}</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-white">Media & Bahan Ajar ${meta.title}</h1>
+      `;
+    }
+    
+    function filterKategoriContent() {
+      kategoriSearchFilter = document.getElementById('kategori-search').value.toLowerCase();
+      renderGallery();
+      updateResetButton();
+    }
+    
+    function setJenisFilter(jenis) {
+      jenisFilter = jenis;
+      
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-amber-500', 'text-neutral-900');
+        btn.classList.add('bg-neutral-700', 'text-white/80');
+      });
+      
+      const activeBtn = document.getElementById(`filter-${jenis === 'semua' ? 'semua' : jenis === 'Media Ajar' ? 'media' : 'bahan'}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-neutral-700', 'text-white/80');
+        activeBtn.classList.add('bg-amber-500', 'text-neutral-900');
+      }
+      
+      renderGallery();
+      updateResetButton();
+    }
+    
+    function setFaseFilter(fase) {
+      faseFilter = fase;
+      renderGallery();
+      updateResetButton();
+    }
+    
+    function resetFilter() {
+      kategoriSearchFilter = '';
+      jenisFilter = 'semua';
+      faseFilter = 'semua';
+      document.getElementById('kategori-search').value = '';
+      document.getElementById('filter-fase').value = 'semua';
+      setJenisFilter('semua');
+    }
+    
+    function updateResetButton() {
+      const resetBtn = document.getElementById('reset-filter-btn');
+      if (kategoriSearchFilter || jenisFilter !== 'semua' || faseFilter !== 'semua') {
+        resetBtn.classList.remove('hidden');
+        resetBtn.classList.add('flex');
+      } else {
+        resetBtn.classList.add('hidden');
+        resetBtn.classList.remove('flex');
+      }
+    }
+    
+    function renderGallery() {
+      const gallery = document.getElementById('kategori-gallery');
+      const emptyState = document.getElementById('empty-state');
+      const paginationControls = document.getElementById('pagination-controls');
+      
+      let filtered = templatesData.filter(t => t.jenjang === currentKategori);
+      
+      if (jenisFilter !== 'semua') {
+        filtered = filtered.filter(t => t.jenis === jenisFilter);
+      }
+      
+      if (faseFilter !== 'semua') {
+        filtered = filtered.filter(t => t.fase === faseFilter);
+      }
+      
+      if (kategoriSearchFilter) {
+        filtered = filtered.filter(t => 
+          (t.judul || '').toLowerCase().includes(kategoriSearchFilter) ||
+          (t.kontributor || '').toLowerCase().includes(kategoriSearchFilter)
+        );
+      }
+      
+      const totalItems = filtered.length;
+      document.getElementById('jumlah-hasil').textContent = totalItems;
+      
+      if (totalItems === 0) {
+        gallery.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        paginationControls.classList.add('hidden');
+        return;
+      }
+      
+      emptyState.classList.add('hidden');
+      paginationControls.classList.remove('hidden');
+      
+      // Calculate pagination
+      const totalPages = Math.ceil(totalItems / itemsPerPage);
+      
+      // Ensure current page is valid
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+      
+      const startIdx = (currentPage - 1) * itemsPerPage;
+      const endIdx = startIdx + itemsPerPage;
+      const paginatedItems = filtered.slice(startIdx, endIdx);
+      
+      const meta = kategoriMeta[currentKategori];
+      
+      gallery.innerHTML = paginatedItems.map(t => {
+        const rating = t.rating || 0;
+        const stars = rating > 0 ? '★'.repeat(rating) : 'Belum ada rating';
+        return `
+        <a href="${t.link}" target="_blank" rel="noopener noreferrer" class="card-hover group relative rounded-2xl overflow-hidden bg-neutral-800 border border-neutral-700 hover:border-neutral-500 transition-all duration-300 block h-full cursor-pointer">
+          <div class="relative aspect-[4/3] bg-gradient-to-br ${meta.gradient} flex items-center justify-center overflow-hidden">
+            <svg class="w-12 h-12 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+              <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+            </div>
+            <div class="absolute top-3 left-3 z-20 flex flex-wrap gap-1">
+              <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold ${t.jenis === 'Media Ajar' ? 'bg-purple-500/90 text-white' : 'bg-emerald-500/90 text-white'}">${t.jenis || 'Konten'}</span>
+              ${t.fase ? `<span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-500/90 text-white">${t.fase}</span>` : ''}
+            </div>
+            ${(t.mapel || t.kelas) ? `<div class="absolute bottom-3 left-3 right-3 z-20 flex flex-wrap gap-1">
+              ${t.mapel ? `<span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/90 text-neutral-900 truncate">${t.mapel}</span>` : ''}
+              ${t.kelas ? `<span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-500/90 text-white">${t.kelas}</span>` : ''}
+            </div>` : ''}
+          </div>
+          <div class="p-4">
+            <h3 class="text-white font-bold text-base leading-tight line-clamp-2 group-hover:text-amber-400 transition-colors">${t.judul}</h3>
+            <div class="flex items-center justify-between mt-2">
+              <p class="text-white/50 text-xs">oleh ${t.kontributor || '-'}</p>
+              <span class="text-amber-400 text-xs font-semibold flex items-center gap-1">
+                ${stars}
+              </span>
+            </div>
+          </div>
+        </a>
+      `}).join('');
+      
+      // Update pagination info
+      document.getElementById('hasil-filter').innerHTML = `Menampilkan <span id="jumlah-hasil" class="text-amber-400 font-semibold">${paginatedItems.length}</span> dari <span class="text-amber-400 font-semibold">${totalItems}</span> konten (Halaman ${currentPage}/${totalPages})`;
+      
+      // Render page numbers
+      renderPageNumbers(totalPages);
+    }
+    
+    function renderPageNumbers(totalPages) {
+      const pageNumbersContainer = document.getElementById('page-numbers');
+      pageNumbersContainer.innerHTML = '';
+      
+      // Calculate which page numbers to display
+      let startPage = Math.max(1, currentPage - 2);
+      let endPage = Math.min(totalPages, currentPage + 2);
+      
+      if (endPage - startPage < 4) {
+        if (startPage === 1) {
+          endPage = Math.min(totalPages, startPage + 4);
+        } else if (endPage === totalPages) {
+          startPage = Math.max(1, endPage - 4);
+        }
+      }
+      
+      // Add first page button if needed
+      if (startPage > 1) {
+        pageNumbersContainer.innerHTML += `
+          <button onclick="goToPage(1)" class="w-8 h-8 rounded-lg bg-neutral-700 hover:bg-neutral-600 text-white/70 hover:text-white font-semibold transition-all text-sm" title="Halaman 1">1</button>
+          <span class="text-white/40 px-1">…</span>
+        `;
+      }
+      
+      // Add page number buttons
+      for (let i = startPage; i <= endPage; i++) {
+        const isActive = i === currentPage;
+        pageNumbersContainer.innerHTML += `
+          <button onclick="goToPage(${i})" class="w-8 h-8 rounded-lg ${isActive ? 'bg-amber-500 text-neutral-900 font-bold' : 'bg-neutral-700 hover:bg-neutral-600 text-white/70 hover:text-white'} transition-all text-sm" title="Halaman ${i}">${i}</button>
+        `;
+      }
+      
+      // Add last page button if needed
+      if (endPage < totalPages) {
+        pageNumbersContainer.innerHTML += `
+          <span class="text-white/40 px-1">…</span>
+          <button onclick="goToPage(${totalPages})" class="w-8 h-8 rounded-lg bg-neutral-700 hover:bg-neutral-600 text-white/70 hover:text-white font-semibold transition-all text-sm" title="Halaman ${totalPages}">${totalPages}</button>
+        `;
+      }
+    }
+    
+    function goToPage(pageNum) {
+      currentPage = pageNum;
+      renderGallery();
+      
+      // Auto scroll to gallery with smooth animation
+      setTimeout(() => {
+        const gallery = document.getElementById('kategori-gallery');
+        const paginationControls = document.getElementById('pagination-controls');
+        const scrollTarget = gallery || paginationControls;
+        
+        if (scrollTarget) {
+          const offsetTop = scrollTarget.offsetTop - 120;
+          window.scrollTo({
+            top: Math.max(0, offsetTop),
+            behavior: 'smooth'
+          });
+        }
+      }, 50);
+    }
+    
+    function previousPage() {
+      if (currentPage > 1) {
+        goToPage(currentPage - 1);
+      }
+    }
+    
+    function nextPage() {
+      const filteredCount = templatesData.filter(t => {
+        let match = t.jenjang === currentKategori;
+        if (jenisFilter !== 'semua') match = match && t.jenis === jenisFilter;
+        if (faseFilter !== 'semua') match = match && t.fase === faseFilter;
+        if (kategoriSearchFilter) {
+          match = match && (
+            (t.judul || '').toLowerCase().includes(kategoriSearchFilter) ||
+            (t.kontributor || '').toLowerCase().includes(kategoriSearchFilter)
+          );
+        }
+        return match;
+      }).length;
+      
+      const totalPages = Math.ceil(filteredCount / itemsPerPage);
+      
+      if (currentPage < totalPages) {
+        currentPage++;
+        renderGallery();
+        
+        // Auto scroll to gallery
+        setTimeout(() => {
+          const gallery = document.getElementById('kategori-gallery');
+          const paginationControls = document.getElementById('pagination-controls');
+          const scrollTarget = gallery || paginationControls;
+          
+          if (scrollTarget) {
+            const offsetTop = scrollTarget.offsetTop - 120;
+            window.scrollTo({
+              top: Math.max(0, offsetTop),
+              behavior: 'smooth'
+            });
+          }
+        }, 50);
+      }
+    }
+    
+    function changeItemsPerPage(value) {
+      itemsPerPage = parseInt(value);
+      currentPage = 1;
+      renderGallery();
+      
+      // Smooth scroll to top of gallery
+      setTimeout(() => {
+        const gallery = document.getElementById('kategori-gallery');
+        if (gallery) {
+          const offsetTop = gallery.offsetTop - 120;
+          window.scrollTo({
+            top: Math.max(0, offsetTop),
+            behavior: 'smooth'
+          });
+        }
+      }, 50);
+    }
+    
+    function handlePageJump(event) {
+      if (event.key === 'Enter') {
+        const pageNum = parseInt(document.getElementById('jump-to-page').value);
+        const totalPages = Math.ceil(
+          templatesData.filter(t => {
+            let match = t.jenjang === currentKategori;
+            if (jenisFilter !== 'semua') match = match && t.jenis === jenisFilter;
+            if (faseFilter !== 'semua') match = match && t.fase === faseFilter;
+            if (kategoriSearchFilter) {
+              match = match && (
+                (t.judul || '').toLowerCase().includes(kategoriSearchFilter) ||
+                (t.kontributor || '').toLowerCase().includes(kategoriSearchFilter)
+              );
+            }
+            return match;
+          }).length / itemsPerPage
+        );
+        
+        if (pageNum >= 1 && pageNum <= totalPages) {
+          goToPage(pageNum);
+        } else {
+          showToast(`Masukkan halaman antara 1 dan ${totalPages}`, true);
+        }
+      }
+    }
+    
+    function getAvatarColor(name) {
+      const index = (name || 'A').charCodeAt(0) % avatarColors.length;
+      return avatarColors[index];
+    }
+    
+    function renderLeaderboard() {
+      const sorted = [...kontributorData].sort((a, b) => (b.point || 0) - (a.point || 0));
+      const totalPoint = sorted.reduce((sum, k) => sum + (k.point || 0), 0);
+      const avgPoint = sorted.length > 0 ? Math.round(totalPoint / sorted.length) : 0;
+      const maxPoint = sorted.length > 0 ? sorted[0].point || 0 : 0;
+      
+      document.getElementById('lb-stat-total').textContent = sorted.length;
+      document.getElementById('lb-stat-points').textContent = totalPoint.toLocaleString();
+      document.getElementById('lb-stat-avg').textContent = avgPoint;
+      document.getElementById('lb-stat-max').textContent = maxPoint;
+      
+      renderLeaderboardList(sorted);
+    }
+    
+    function renderLeaderboardList(data) {
+      const list = document.getElementById('leaderboard-list');
+      const emptyState = document.getElementById('empty-leaderboard');
+      
+      let filtered = currentTab === 'top10' ? data.slice(0, 10) : data;
+      if (searchFilter) {
+        filtered = filtered.filter(k => 
+          (k.nama || '').toLowerCase().includes(searchFilter.toLowerCase()) ||
+          (k.instansi || '').toLowerCase().includes(searchFilter.toLowerCase())
+        );
+      }
+      
+      if (filtered.length === 0) {
+        list.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      
+      emptyState.classList.add('hidden');
+      
+      list.innerHTML = filtered.map((k, i) => {
+        const rank = data.indexOf(k) + 1;
+        const initial = (k.nama || 'A').charAt(0).toUpperCase();
+        const avatarColor = getAvatarColor(k.nama);
+        const level = k.level || 1;
+        
+        let rankBg = 'bg-neutral-700';
+        if (rank === 1) rankBg = 'gold-gradient';
+        else if (rank === 2) rankBg = 'silver-gradient';
+        else if (rank === 3) rankBg = 'bronze-gradient';
+        
+        return `
+          <div class="rank-card flex items-center gap-4 px-4 sm:px-6 py-4">
+            <div class="w-10 h-10 rounded-full ${rankBg} flex items-center justify-center font-bold text-sm ${rank <= 3 ? 'text-neutral-900' : 'text-white'}">${rank}</div>
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br ${avatarColor} flex items-center justify-center text-white font-bold flex-shrink-0">${initial}</div>
+            <div class="flex-1 min-w-0">
+              <h4 class="text-white font-semibold text-sm truncate">${k.nama || 'Anonim'}</h4>
+              <p class="text-white/50 text-xs">${k.instansi || '-'} • Lv.${level}</p>
+            </div>
+            <div class="flex items-center gap-1">
+              <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+              <span class="text-amber-400 font-bold text-sm">${(k.point || 0).toLocaleString()}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if ((tab === 'all' && btn.textContent.includes('Semua')) || (tab === 'top10' && btn.textContent.includes('Top'))) {
+          btn.classList.add('active');
+        }
+      });
+      const sorted = [...kontributorData].sort((a, b) => (b.point || 0) - (a.point || 0));
+      renderLeaderboardList(sorted);
+    }
+    
+    function filterLeaderboard(value) {
+      searchFilter = value;
+      const sorted = [...kontributorData].sort((a, b) => (b.point || 0) - (a.point || 0));
+      renderLeaderboardList(sorted);
+    }
+    
+    function renderKontributorList() {
+      const list = document.getElementById('kontributor-list');
+      const emptyList = document.getElementById('kontributor-empty-list');
+      if (!list) return;
+      
+      if (kontributorData.length === 0) {
+        list.innerHTML = '';
+        if (emptyList) emptyList.classList.remove('hidden');
+        return;
+      }
+      
+      if (emptyList) emptyList.classList.add('hidden');
+      const sorted = [...kontributorData].sort((a, b) => (b.point || 0) - (a.point || 0));
+      
+      list.innerHTML = sorted.map(k => `
+        <div class="flex items-center justify-between p-3 bg-neutral-800 rounded-xl border border-neutral-700" id="kontributor-item-${k.__backendId}">
+          <div class="flex items-center gap-3 flex-1 min-w-0">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br ${getAvatarColor(k.nama)} flex items-center justify-center text-white font-bold flex-shrink-0">${(k.nama || 'A').charAt(0).toUpperCase()}</div>
+            <div class="min-w-0">
+              <h4 class="text-white font-medium text-sm truncate">${k.nama}</h4>
+              <p class="text-white/50 text-xs">${k.instansi || '-'} • ${k.point || 0} poin</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1" id="kontributor-actions-${k.__backendId}">
+            <button onclick="editKontributor('${k.__backendId}')" class="text-amber-400 hover:text-amber-300 p-2 hover:bg-amber-500/10 rounded-lg transition-colors" title="Edit">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            </button>
+            <button onclick="confirmDeleteKontributor('${k.__backendId}')" class="text-red-400 hover:text-red-300 p-2 hover:bg-red-500/10 rounded-lg transition-colors" title="Hapus">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    function confirmDeleteKontributor(id) {
+      const actions = document.getElementById(`kontributor-actions-${id}`);
+      if (actions) {
+        actions.innerHTML = `
+          <button onclick="renderKontributorList()" class="text-white/60 hover:text-white px-2 py-1 text-xs rounded transition-colors">Batal</button>
+          <button onclick="deleteKontributor('${id}')" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 text-xs rounded font-semibold transition-colors">Hapus</button>
+        `;
+      }
+    }
+    
+    async function deleteKontributor(id) {
+      const item = kontributorData.find(k => k.__backendId === id);
+      if (item && window.dataSdk) {
+        const result = await window.dataSdk.delete(item);
+        showToast(result.isOk ? 'Kontributor berhasil dihapus' : 'Gagal menghapus kontributor', !result.isOk);
+      }
+    }
+    
+    let editingKontributorId = null;
+    
+    function editKontributor(id) {
+      const item = kontributorData.find(k => k.__backendId === id);
+      if (!item) return;
+      
+      editingKontributorId = id;
+      
+      // Fill form with existing data
+      document.getElementById('kb-nama').value = item.nama || '';
+      document.getElementById('kb-instansi').value = item.instansi || '';
+      document.getElementById('kb-country').value = item.country || 'Indonesia';
+      document.getElementById('kb-point').value = item.point || 0;
+      document.getElementById('kb-level').value = item.level || 1;
+      document.getElementById('kb-badge').value = item.badge || '';
+      
+      // Change button text
+      const btn = document.getElementById('kontributor-submit-btn');
+      btn.textContent = 'Simpan Perubahan';
+      btn.classList.remove('bg-purple-500', 'hover:bg-purple-600');
+      btn.classList.add('bg-amber-500', 'hover:bg-amber-600');
+      
+      // Add cancel button if not exists
+      if (!document.getElementById('cancel-edit-kontributor-btn')) {
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.id = 'cancel-edit-kontributor-btn';
+        cancelBtn.className = 'w-full bg-neutral-700 hover:bg-neutral-600 text-white font-bold px-6 py-3 rounded-xl transition-all mt-2';
+        cancelBtn.textContent = 'Batal Edit';
+        cancelBtn.onclick = cancelEditKontributor;
+        btn.parentNode.appendChild(cancelBtn);
+      }
+      
+      // Scroll to form
+      document.getElementById('kontributor-form').scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    function cancelEditKontributor() {
+      editingKontributorId = null;
+      document.getElementById('kontributor-form').reset();
+      document.getElementById('kb-country').value = 'Indonesia';
+      document.getElementById('kb-point').value = '0';
+      
+      // Reset button
+      const btn = document.getElementById('kontributor-submit-btn');
+      btn.textContent = 'Tambah Kontributor';
+      btn.classList.remove('bg-amber-500', 'hover:bg-amber-600');
+      btn.classList.add('bg-purple-500', 'hover:bg-purple-600');
+      
+      // Remove cancel button
+      const cancelBtn = document.getElementById('cancel-edit-kontributor-btn');
+      if (cancelBtn) cancelBtn.remove();
+    }
+    
+    function updateKontributorOptions() {
+      const select = document.getElementById('kt-kontributor');
+      if (!select) return;
+      const currentValue = select.value;
+      select.innerHTML = '<option value="">Pilih Kontributor</option>';
+      const sorted = [...kontributorData].sort((a, b) => (b.point || 0) - (a.point || 0));
+      sorted.forEach(k => {
+        const option = document.createElement('option');
+        option.value = k.nama;
+        option.textContent = `${k.nama} (${k.point || 0} poin)`;
+        select.appendChild(option);
+      });
+      if (currentValue) select.value = currentValue;
+    }
+    
+    let kontenSearchFilter = '';
+    let currentKontenTab = 'tambah';
+    
+    function updateMapelOptions() {
+      const faseSelect = document.getElementById('kt-fase');
+      const mapelSelect = document.getElementById('kt-mapel');
+      const kelasSelect = document.getElementById('kt-kelas');
+      if (!faseSelect || !mapelSelect || !kelasSelect) return;
+      
+      const selectedFase = faseSelect.value;
+      mapelSelect.innerHTML = '';
+      kelasSelect.innerHTML = '';
+      
+      if (!selectedFase || !mapelPerFase[selectedFase]) {
+        mapelSelect.innerHTML = '<option value="">Pilih Fase terlebih dahulu</option>';
+        kelasSelect.innerHTML = '<option value="">Pilih Fase terlebih dahulu</option>';
+        return;
+      }
+      
+      mapelSelect.innerHTML = '<option value="">Pilih Mata Pelajaran</option>';
+      mapelPerFase[selectedFase].forEach(mapel => {
+        const option = document.createElement('option');
+        option.value = mapel;
+        option.textContent = mapel;
+        mapelSelect.appendChild(option);
+      });
+      
+      kelasSelect.innerHTML = '<option value="">Pilih Kelas</option>';
+      kelasPerFase[selectedFase].forEach(kelas => {
+        const option = document.createElement('option');
+        option.value = kelas;
+        option.textContent = kelas;
+        kelasSelect.appendChild(option);
+      });
+    }
+    
+    function switchKontenTab(tab) {
+      currentKontenTab = tab;
+      const tambahTab = document.getElementById('konten-tab-tambah');
+      const daftarTab = document.getElementById('konten-tab-daftar');
+      const tambahPanel = document.getElementById('konten-tambah-panel');
+      const daftarPanel = document.getElementById('konten-daftar-panel');
+      
+      if (tab === 'tambah') {
+        tambahTab.classList.add('text-amber-400');
+        tambahTab.classList.remove('text-white/60');
+        tambahTab.innerHTML = `<span class="flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>Tambah Konten</span><span class="absolute bottom-0 left-0 right-0 h-0.5 bg-amber-400 rounded-full"></span>`;
+        
+        daftarTab.classList.remove('text-amber-400');
+        daftarTab.classList.add('text-white/60');
+        daftarTab.innerHTML = `<span class="flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>Daftar Konten<span id="konten-count-badge" class="bg-emerald-500 text-white text-xs px-2 py-0.5 rounded-full">${templatesData.length}</span></span>`;
+        
+        tambahPanel.classList.remove('hidden');
+        daftarPanel.classList.add('hidden');
+      } else {
+        daftarTab.classList.add('text-amber-400');
+        daftarTab.classList.remove('text-white/60');
+        daftarTab.innerHTML = `<span class="flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>Daftar Konten<span id="konten-count-badge" class="bg-emerald-500 text-white text-xs px-2 py-0.5 rounded-full">${templatesData.length}</span></span><span class="absolute bottom-0 left-0 right-0 h-0.5 bg-amber-400 rounded-full"></span>`;
+        
+        tambahTab.classList.remove('text-amber-400');
+        tambahTab.classList.add('text-white/60');
+        tambahTab.innerHTML = `<span class="flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>Tambah Konten</span>`;
+        
+        daftarPanel.classList.remove('hidden');
+        tambahPanel.classList.add('hidden');
+        renderKontenList();
+      }
+    }
+    
+    function filterKontenList() {
+      kontenSearchFilter = document.getElementById('konten-search').value.toLowerCase();
+      renderKontenList();
+    }
+    
+    function renderKontenList() {
+      const list = document.getElementById('konten-list');
+      const emptyList = document.getElementById('konten-empty-list');
+      const badge = document.getElementById('konten-count-badge');
+      if (!list) return;
+      
+      if (badge) badge.textContent = templatesData.length;
+      
+      let filtered = [...templatesData];
+      if (kontenSearchFilter) {
+        filtered = filtered.filter(t => 
+          (t.judul || '').toLowerCase().includes(kontenSearchFilter) ||
+          (t.kontributor || '').toLowerCase().includes(kontenSearchFilter) ||
+          (t.jenjang || '').toLowerCase().includes(kontenSearchFilter)
+        );
+      }
+      
+      if (filtered.length === 0) {
+        list.innerHTML = '';
+        if (emptyList) emptyList.classList.remove('hidden');
+        return;
+      }
+      
+      if (emptyList) emptyList.classList.add('hidden');
+      
+      list.innerHTML = filtered.map(t => {
+        const meta = kategoriMeta[t.jenjang] || kategoriMeta['lainnya'];
+        return `
+          <div class="flex items-start gap-3 p-4 bg-neutral-800 rounded-xl border border-neutral-700 hover:border-neutral-600 transition-colors" id="konten-item-${t.__backendId}">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${meta.gradient} flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="text-white font-bold text-base sm:text-lg line-clamp-2">${t.judul}</h4>
+              <div class="flex flex-wrap gap-1 mt-1.5">
+                <span class="text-xs px-2 py-0.5 rounded-full bg-neutral-700 text-white/70">${meta.title}</span>
+                <span class="text-xs px-2 py-0.5 rounded-full ${t.jenis === 'Media Ajar' ? 'bg-purple-500/30 text-purple-300' : 'bg-emerald-500/30 text-emerald-300'}">${t.jenis || '-'}</span>
+                ${t.fase ? `<span class="text-xs px-2 py-0.5 rounded-full bg-blue-500/30 text-blue-300">${t.fase}</span>` : ''}
+                ${t.kelas ? `<span class="text-xs px-2 py-0.5 rounded-full bg-cyan-500/30 text-cyan-300">${t.kelas}</span>` : ''}
+              </div>
+              ${t.kontributor ? `<p class="text-white/50 text-xs mt-1">oleh ${t.kontributor}</p>` : ''}
+            </div>
+            <div class="flex items-center gap-1" id="konten-actions-${t.__backendId}">
+              <a href="${t.link}" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 p-2 hover:bg-emerald-500/10 rounded-lg transition-colors" title="Buka Link">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+              <button onclick="editKonten('${t.__backendId}')" class="text-amber-400 hover:text-amber-300 p-2 hover:bg-amber-500/10 rounded-lg transition-colors" title="Edit">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+              </button>
+              <button onclick="confirmDeleteKonten('${t.__backendId}')" class="text-red-400 hover:text-red-300 p-2 hover:bg-red-500/10 rounded-lg transition-colors" title="Hapus">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function confirmDeleteKonten(id) {
+      const actions = document.getElementById(`konten-actions-${id}`);
+      if (actions) {
+        actions.innerHTML = `
+          <button onclick="renderKontenList()" class="text-white/60 hover:text-white px-2 py-1 text-xs rounded transition-colors">Batal</button>
+          <button onclick="deleteKonten('${id}')" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 text-xs rounded font-semibold transition-colors">Hapus</button>
+        `;
+      }
+    }
+    
+    async function deleteKonten(id) {
+      const item = templatesData.find(t => t.__backendId === id);
+      if (item && window.dataSdk) {
+        const result = await window.dataSdk.delete(item);
+        showToast(result.isOk ? 'Konten berhasil dihapus' : 'Gagal menghapus konten', !result.isOk);
+      }
+    }
+    
+    let editingKontenId = null;
+    
+    function editKonten(id) {
+      const item = templatesData.find(t => t.__backendId === id);
+      if (!item) return;
+      
+      editingKontenId = id;
+      
+      // Switch to tambah tab for editing
+      switchKontenTab('tambah');
+      
+      // Fill form with existing data
+      document.getElementById('kt-judul').value = item.judul || '';
+      document.getElementById('kt-jenjang').value = item.jenjang || '';
+      document.getElementById('kt-jenis').value = item.jenis || '';
+      document.getElementById('kt-fase').value = item.fase || '';
+      
+      // Update mapel and kelas options based on fase
+      updateMapelOptions();
+      
+      // Set mapel and kelas after options are populated
+      setTimeout(() => {
+        document.getElementById('kt-mapel').value = item.mapel || '';
+        document.getElementById('kt-kelas').value = item.kelas || '';
+      }, 50);
+      
+      document.getElementById('kt-kontributor').value = item.kontributor || '';
+      document.getElementById('kt-rating').value = item.rating || 0;
+      document.getElementById('kt-link').value = item.link || '';
+      
+      // Change button text
+      const btn = document.getElementById('konten-submit-btn');
+      btn.textContent = 'Simpan Perubahan';
+      btn.classList.remove('bg-emerald-500', 'hover:bg-emerald-600');
+      btn.classList.add('bg-amber-500', 'hover:bg-amber-600');
+      
+      // Add cancel button if not exists
+      if (!document.getElementById('cancel-edit-btn')) {
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.id = 'cancel-edit-btn';
+        cancelBtn.className = 'w-full bg-neutral-700 hover:bg-neutral-600 text-white font-bold px-6 py-3 rounded-xl transition-all mt-2';
+        cancelBtn.textContent = 'Batal Edit';
+        cancelBtn.onclick = cancelEditKonten;
+        btn.parentNode.appendChild(cancelBtn);
+      }
+    }
+    
+    function cancelEditKonten() {
+      editingKontenId = null;
+      document.getElementById('konten-form').reset();
+      
+      // Reset button
+      const btn = document.getElementById('konten-submit-btn');
+      btn.textContent = 'Tambah Konten';
+      btn.classList.remove('bg-amber-500', 'hover:bg-amber-600');
+      btn.classList.add('bg-emerald-500', 'hover:bg-emerald-600');
+      
+      // Remove cancel button
+      const cancelBtn = document.getElementById('cancel-edit-btn');
+      if (cancelBtn) cancelBtn.remove();
+      
+      // Reset mapel and kelas
+      document.getElementById('kt-mapel').innerHTML = '<option value="">Pilih Fase terlebih dahulu</option>';
+      document.getElementById('kt-kelas').innerHTML = '<option value="">Pilih Fase terlebih dahulu</option>';
+    }
+    
+    function openKontributorAdmin() {
+      document.getElementById('kontributor-admin-modal').classList.remove('hidden');
+    }
+    
+    function closeKontributorAdmin() {
+      document.getElementById('kontributor-admin-modal').classList.add('hidden');
+    }
+    
+    function handleKontributorLogin(e) {
+      e.preventDefault();
+      const password = document.getElementById('kontributor-password').value;
+      if (password === ADMIN_PASSWORD) {
+        document.getElementById('kontributor-login').classList.add('hidden');
+        document.getElementById('kontributor-panel').classList.remove('hidden');
+        document.getElementById('kontributor-login-error').classList.add('hidden');
+      } else {
+        document.getElementById('kontributor-login-error').classList.remove('hidden');
+      }
+    }
+    
+    async function handleKontributorSubmit(e) {
+      e.preventDefault();
+      
+      const btn = document.getElementById('kontributor-submit-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="animate-pulse">Menyimpan...</span>';
+      
+      const formData = {
+        type: 'kontributor',
+        nama: document.getElementById('kb-nama').value,
+        instansi: document.getElementById('kb-instansi').value,
+        country: document.getElementById('kb-country').value || 'Indonesia',
+        point: parseInt(document.getElementById('kb-point').value) || 0,
+        level: parseInt(document.getElementById('kb-level').value) || 1,
+        badge: document.getElementById('kb-badge').value
+      };
+      
+      if (window.dataSdk) {
+        let result;
+        
+        if (editingKontributorId) {
+          // Update existing kontributor
+          const existingItem = kontributorData.find(k => k.__backendId === editingKontributorId);
+          if (existingItem) {
+            const updatedData = { ...existingItem, ...formData };
+            result = await window.dataSdk.update(updatedData);
+            if (result.isOk) {
+              showToast('Kontributor berhasil diperbarui');
+              cancelEditKontributor();
+            } else {
+              showToast('Gagal memperbarui kontributor', true);
+            }
+          }
+        } else {
+          // Create new kontributor
+          if (kontributorData.length >= 999) {
+            showToast('Batas maksimal 999 kontributor tercapai', true);
+            btn.disabled = false;
+            btn.innerHTML = 'Tambah Kontributor';
+            return;
+          }
+          
+          formData.created_at = new Date().toISOString();
+          result = await window.dataSdk.create(formData);
+          if (result.isOk) {
+            showToast('Kontributor berhasil ditambahkan');
+            e.target.reset();
+            document.getElementById('kb-country').value = 'Indonesia';
+            document.getElementById('kb-point').value = '0';
+          } else {
+            showToast('Gagal menambahkan kontributor', true);
+          }
+        }
+      }
+      
+      btn.disabled = false;
+      if (editingKontributorId) {
+        btn.innerHTML = 'Simpan Perubahan';
+      } else {
+        btn.innerHTML = 'Tambah Kontributor';
+      }
+    }
+    
+    function openKontenAdmin() {
+      document.getElementById('konten-admin-modal').classList.remove('hidden');
+      updateKontributorOptions();
+    }
+    
+    function closeKontenAdmin() {
+      document.getElementById('konten-admin-modal').classList.add('hidden');
+    }
+    
+    function handleKontenLogin(e) {
+      e.preventDefault();
+      const password = document.getElementById('konten-password').value;
+      if (password === ADMIN_PASSWORD) {
+        document.getElementById('konten-login').classList.add('hidden');
+        document.getElementById('konten-panel').classList.remove('hidden');
+        document.getElementById('konten-login-error').classList.add('hidden');
+        if (currentKategori) document.getElementById('kt-jenjang').value = currentKategori;
+      } else {
+        document.getElementById('konten-login-error').classList.remove('hidden');
+      }
+    }
+    
+    async function handleKontenSubmit(e) {
+      e.preventDefault();
+      
+      const btn = document.getElementById('konten-submit-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="animate-pulse">Menyimpan...</span>';
+      
+      const formData = {
+        type: 'template',
+        judul: document.getElementById('kt-judul').value,
+        jenjang: document.getElementById('kt-jenjang').value,
+        jenis: document.getElementById('kt-jenis').value,
+        fase: document.getElementById('kt-fase').value,
+        mapel: document.getElementById('kt-mapel').value,
+        kelas: document.getElementById('kt-kelas').value,
+        kontributor: document.getElementById('kt-kontributor').value,
+        rating: parseInt(document.getElementById('kt-rating').value) || 0,
+        link: document.getElementById('kt-link').value
+      };
+      
+      if (window.dataSdk) {
+        let result;
+        
+        if (editingKontenId) {
+          // Update existing content
+          const existingItem = templatesData.find(t => t.__backendId === editingKontenId);
+          if (existingItem) {
+            const updatedData = { ...existingItem, ...formData };
+            result = await window.dataSdk.update(updatedData);
+            if (result.isOk) {
+              showToast('Konten berhasil diperbarui');
+              cancelEditKonten();
+            } else {
+              showToast('Gagal memperbarui konten', true);
+            }
+          }
+        } else {
+          // Create new content
+          if (templatesData.length >= 999) {
+            showToast('Batas maksimal 999 konten tercapai', true);
+            btn.disabled = false;
+            btn.innerHTML = 'Tambah Konten';
+            return;
+          }
+          
+          formData.created_at = new Date().toISOString();
+          result = await window.dataSdk.create(formData);
+          if (result.isOk) {
+            showToast('Konten berhasil ditambahkan');
+            e.target.reset();
+            if (currentKategori) document.getElementById('kt-jenjang').value = currentKategori;
+          } else {
+            showToast('Gagal menambahkan konten', true);
+          }
+        }
+      }
+      
+      btn.disabled = false;
+      if (editingKontenId) {
+        btn.innerHTML = 'Simpan Perubahan';
+      } else {
+        btn.innerHTML = 'Tambah Konten';
+      }
+    }
+    
+    function renderTestimoni() {
+      const container = document.getElementById('testimoni-container');
+      const emptyState = document.getElementById('testimoni-empty');
+      
+      if (testimoniData.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      
+      emptyState.classList.add('hidden');
+      
+      container.innerHTML = testimoniData.map(t => {
+        const initial = (t.testi_nama || 'A').charAt(0).toUpperCase();
+        const avatarColor = getAvatarColor(t.testi_nama);
+        const rating = t.testi_rating || 5;
+        const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+        
+        return `
+          <div class="testi-card bg-neutral-900 rounded-2xl p-6 border border-neutral-700 hover:border-amber-500/50 transition-all">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="w-14 h-14 rounded-full bg-gradient-to-br ${avatarColor} flex items-center justify-center text-white font-bold text-xl flex-shrink-0">${initial}</div>
+              <div class="flex-1 min-w-0">
+                <h4 class="text-white font-bold text-lg truncate">${t.testi_nama || 'Anonim'}</h4>
+                <p class="text-white/60 text-sm">${t.testi_jabatan || 'Pengguna'}</p>
+                <div class="text-amber-400 text-sm mt-1">${stars}</div>
+              </div>
+            </div>
+            <div class="relative">
+              <svg class="absolute -top-2 -left-1 w-8 h-8 text-amber-500/20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+              </svg>
+              <p class="text-white/80 leading-relaxed pl-6 testi-message">${t.testi_pesan || ''}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    let testiAdminLoggedIn = false;
+    let currentTestimoniTab = 'tambah';
+    
+    function openTestimoniAdmin() {
+      document.getElementById('testimoni-admin-modal').classList.remove('hidden');
+      setTestimoniRating(5);
+      switchTestimoniTab('tambah');
+    }
+    
+    function closeTestimoniAdmin() {
+      document.getElementById('testimoni-admin-modal').classList.add('hidden');
+    }
+    
+    function switchTestimoniTab(tab) {
+      currentTestimoniTab = tab;
+      const tambahTab = document.getElementById('testi-tab-tambah');
+      const kelolaTab = document.getElementById('testi-tab-kelola');
+      const tambahPanel = document.getElementById('testi-tambah-panel');
+      const kelolaPanel = document.getElementById('testi-kelola-panel');
+      
+      if (tab === 'tambah') {
+        tambahTab.classList.add('bg-amber-500', 'text-neutral-900');
+        tambahTab.classList.remove('text-white/60');
+        kelolaTab.classList.remove('bg-amber-500', 'text-neutral-900');
+        kelolaTab.classList.add('text-white/60');
+        tambahPanel.classList.remove('hidden');
+        kelolaPanel.classList.add('hidden');
+      } else {
+        kelolaTab.classList.add('bg-amber-500', 'text-neutral-900');
+        kelolaTab.classList.remove('text-white/60');
+        tambahTab.classList.remove('bg-amber-500', 'text-neutral-900');
+        tambahTab.classList.add('text-white/60');
+        kelolaPanel.classList.remove('hidden');
+        tambahPanel.classList.add('hidden');
+        
+        // Show login or admin panel based on login status
+        if (testiAdminLoggedIn) {
+          document.getElementById('testi-admin-login').classList.add('hidden');
+          document.getElementById('testi-admin-panel').classList.remove('hidden');
+          renderTestimoniAdminList();
+        } else {
+          document.getElementById('testi-admin-login').classList.remove('hidden');
+          document.getElementById('testi-admin-panel').classList.add('hidden');
+        }
+      }
+    }
+    
+    function handleTestiAdminLogin(e) {
+      e.preventDefault();
+      const password = document.getElementById('testi-admin-password').value;
+      if (password === ADMIN_PASSWORD) {
+        testiAdminLoggedIn = true;
+        document.getElementById('testi-admin-login').classList.add('hidden');
+        document.getElementById('testi-admin-panel').classList.remove('hidden');
+        document.getElementById('testi-admin-login-error').classList.add('hidden');
+        renderTestimoniAdminList();
+      } else {
+        document.getElementById('testi-admin-login-error').classList.remove('hidden');
+      }
+    }
+    
+    function renderTestimoniAdminList() {
+      const list = document.getElementById('testi-admin-list');
+      const emptyState = document.getElementById('testi-admin-empty');
+      const countEl = document.getElementById('testi-count');
+      
+      if (countEl) countEl.textContent = testimoniData.length;
+      
+      if (testimoniData.length === 0) {
+        list.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      
+      emptyState.classList.add('hidden');
+      
+      list.innerHTML = testimoniData.map(t => {
+        const initial = (t.testi_nama || 'A').charAt(0).toUpperCase();
+        const avatarColor = getAvatarColor(t.testi_nama);
+        const rating = t.testi_rating || 5;
+        const stars = '★'.repeat(rating);
+        
+        return `
+          <div class="flex items-start gap-3 p-4 bg-neutral-800 rounded-xl border border-neutral-700" id="testi-item-${t.__backendId}">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br ${avatarColor} flex items-center justify-center text-white font-bold flex-shrink-0">${initial}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <h4 class="text-white font-semibold text-sm truncate">${t.testi_nama || 'Anonim'}</h4>
+                <span class="text-amber-400 text-xs">${stars}</span>
+              </div>
+              <p class="text-white/50 text-xs">${t.testi_jabatan || 'Pengguna'}</p>
+              <p class="text-white/70 text-sm mt-1 line-clamp-2">${t.testi_pesan || ''}</p>
+            </div>
+            <div class="flex items-center gap-1" id="testi-actions-${t.__backendId}">
+              <button onclick="confirmDeleteTestimoni('${t.__backendId}')" class="text-red-400 hover:text-red-300 p-2 hover:bg-red-500/10 rounded-lg transition-colors" title="Hapus">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function confirmDeleteTestimoni(id) {
+      const actions = document.getElementById(`testi-actions-${id}`);
+      if (actions) {
+        actions.innerHTML = `
+          <button onclick="renderTestimoniAdminList()" class="text-white/60 hover:text-white px-2 py-1 text-xs rounded transition-colors">Batal</button>
+          <button onclick="deleteTestimoni('${id}')" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 text-xs rounded font-semibold transition-colors">Hapus</button>
+        `;
+      }
+    }
+    
+    async function deleteTestimoni(id) {
+      const item = testimoniData.find(t => t.__backendId === id);
+      if (item && window.dataSdk) {
+        const result = await window.dataSdk.delete(item);
+        if (result.isOk) {
+          showToast('Testimoni berhasil dihapus');
+        } else {
+          showToast('Gagal menghapus testimoni', true);
+        }
+      }
+    }
+    
+    function setTestimoniRating(rating) {
+      selectedTestimoniRating = rating;
+      document.getElementById('ts-rating').value = rating;
+      const stars = document.querySelectorAll('.testi-star');
+      stars.forEach((star, i) => {
+        if (i < rating) {
+          star.classList.remove('text-white/30');
+          star.classList.add('text-amber-400');
+        } else {
+          star.classList.add('text-white/30');
+          star.classList.remove('text-amber-400');
+        }
+      });
+      const ratingText = document.getElementById('rating-text');
+      if (ratingText) ratingText.textContent = `${rating}/5`;
+    }
+    
+    async function handleTestimoniSubmit(e) {
+      e.preventDefault();
+      if (testimoniData.length >= 999) {
+        showToast('Batas maksimal 999 testimoni tercapai', true);
+        return;
+      }
+      
+      const btn = document.getElementById('testimoni-submit-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="animate-pulse">Mengirim...</span>';
+      
+      const data = {
+        type: 'testimoni',
+        testi_nama: document.getElementById('ts-nama').value,
+        testi_jabatan: document.getElementById('ts-jabatan').value,
+        testi_pesan: document.getElementById('ts-pesan').value,
+        testi_rating: selectedTestimoniRating,
+        created_at: new Date().toISOString()
+      };
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.create(data);
+        if (result.isOk) {
+          showToast('Testimoni berhasil dikirim. Terima kasih! 🎉');
+          e.target.reset();
+          setTestimoniRating(5);
+          closeTestimoniAdmin();
+        } else {
+          showToast('Gagal mengirim testimoni', true);
+        }
+      }
+      
+      btn.disabled = false;
+      btn.innerHTML = 'Kirim Testimoni';
+    }
+    
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toast-msg');
+      const successIcon = document.getElementById('toast-icon-success');
+      const errorIcon = document.getElementById('toast-icon-error');
+      
+      msg.textContent = message;
+      if (isError) {
+        successIcon.classList.add('hidden');
+        errorIcon.classList.remove('hidden');
+      } else {
+        successIcon.classList.remove('hidden');
+        errorIcon.classList.add('hidden');
+      }
+      
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+    
+    function getFullscreenItems() {
+      let filtered = templatesData.filter(t => t.jenjang === currentKategori);
+      
+      if (jenisFilter !== 'semua') {
+        filtered = filtered.filter(t => t.jenis === jenisFilter);
+      }
+      
+      if (faseFilter !== 'semua') {
+        filtered = filtered.filter(t => t.fase === faseFilter);
+      }
+      
+      if (kategoriSearchFilter) {
+        filtered = filtered.filter(t => 
+          (t.judul || '').toLowerCase().includes(kategoriSearchFilter) ||
+          (t.kontributor || '').toLowerCase().includes(kategoriSearchFilter)
+        );
+      }
+      
+      return filtered;
+    }
+    
+    function openGalleryPreview(id) {
+      if (!currentKategori) return;
+      
+      currentFullscreenItems = getFullscreenItems();
+      const index = currentFullscreenItems.findIndex(t => t.__backendId === id);
+      
+      if (index >= 0) {
+        currentFullscreenIndex = index;
+        updateFullscreenPreview();
+        document.getElementById('gallery-fullscreen').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        
+        // Add keyboard navigation
+        document.addEventListener('keydown', handleFullscreenKeyboard);
+      }
+    }
+    
+    function closeGalleryPreview() {
+      document.getElementById('gallery-fullscreen').classList.add('hidden');
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', handleFullscreenKeyboard);
+    }
+    
+    function handleFullscreenKeyboard(e) {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevGalleryItem();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextGalleryItem();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeGalleryPreview();
+      }
+    }
+    
+    function prevGalleryItem() {
+      if (currentFullscreenIndex > 0) {
+        currentFullscreenIndex--;
+        updateFullscreenPreview();
+      }
+    }
+    
+    function nextGalleryItem() {
+      if (currentFullscreenIndex < currentFullscreenItems.length - 1) {
+        currentFullscreenIndex++;
+        updateFullscreenPreview();
+      }
+    }
+    
+    function updateFullscreenPreview() {
+      if (currentFullscreenIndex < 0 || currentFullscreenIndex >= currentFullscreenItems.length) return;
+      
+      const item = currentFullscreenItems[currentFullscreenIndex];
+      const meta = kategoriMeta[item.jenjang] || kategoriMeta['lainnya'];
+      const rating = item.rating || 0;
+      const stars = rating > 0 ? '★'.repeat(rating) : 'Belum ada rating';
+      
+      // Update header
+      document.getElementById('fullscreen-title').textContent = item.judul;
+      document.getElementById('fullscreen-link').href = item.link;
+      
+      // Update content area
+      const contentArea = document.getElementById('fullscreen-content');
+      contentArea.className = `w-full h-full flex items-center justify-center bg-gradient-to-br ${meta.gradient} rounded-lg overflow-hidden relative`;
+      contentArea.innerHTML = `
+        <div class="absolute inset-0 flex items-center justify-center">
+          <svg class="w-20 h-20 text-white/20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </div>
+      `;
+      
+      // Update info panel
+      document.getElementById('fullscreen-judul').textContent = item.judul;
+      document.getElementById('fullscreen-kontributor').textContent = `oleh ${item.kontributor || '-'}`;
+      document.getElementById('fullscreen-jenis').textContent = item.jenis || '-';
+      
+      const faseEl = document.getElementById('fullscreen-fase');
+      if (item.fase) {
+        faseEl.textContent = item.fase;
+        faseEl.classList.remove('hidden');
+      } else {
+        faseEl.classList.add('hidden');
+      }
+      
+      const mapelEl = document.getElementById('fullscreen-mapel');
+      if (item.mapel) {
+        mapelEl.textContent = item.mapel;
+        mapelEl.classList.remove('hidden');
+      } else {
+        mapelEl.classList.add('hidden');
+      }
+      
+      const kelasEl = document.getElementById('fullscreen-kelas');
+      if (item.kelas) {
+        kelasEl.textContent = item.kelas;
+        kelasEl.classList.remove('hidden');
+      } else {
+        kelasEl.classList.add('hidden');
+      }
+      
+      document.getElementById('fullscreen-rating').textContent = stars;
+      
+      // Update counter
+      document.getElementById('fs-counter').textContent = `${currentFullscreenIndex + 1} / ${currentFullscreenItems.length}`;
+      
+      // Update navigation buttons
+      const prevBtn = document.getElementById('fs-prev-btn');
+      const nextBtn = document.getElementById('fs-next-btn');
+      const mobilePrevBtn = document.getElementById('fs-mobile-prev');
+      const mobileNextBtn = document.getElementById('fs-mobile-next');
+      
+      if (currentFullscreenIndex === 0) {
+        prevBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        prevBtn.disabled = true;
+        mobilePrevBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        mobilePrevBtn.disabled = true;
+      } else {
+        prevBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        prevBtn.disabled = false;
+        mobilePrevBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        mobilePrevBtn.disabled = false;
+      }
+      
+      if (currentFullscreenIndex === currentFullscreenItems.length - 1) {
+        nextBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        nextBtn.disabled = true;
+        mobileNextBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        mobileNextBtn.disabled = true;
+      } else {
+        nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        nextBtn.disabled = false;
+        mobileNextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        mobileNextBtn.disabled = false;
+      }
+    }
+    
+    initApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c6f1355c416f3fb',t:'MTc2OTkyNDAyMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
